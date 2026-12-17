@@ -1,67 +1,98 @@
 bindings:
-  views: overview
-  views/feature: overview
-  views/state: workspace
-  wireframes: workspace
-  states: workspace
+  /: overview
+  features: overview
+  reading: feature
+  behavior: behavior
+  views: feature
+  views/feature: feature
+  views/state: behavior
 sketches:
-  workspace:
-    type: panel
-    name: Navigator with an example product
-    target: views/context
-    children:
-      - {type: bar, text: "Mail   /   Messages"}
-      - type: row
-        name: Product wireframe
-        target: wireframes/arrangement
-        children:
-          - type: column
-            children:
-              - {type: muted, text: Inbox}
-              - {type: active, text: Offer}
-              - {type: text, text: Invoice}
-          - type: column
-            children:
-              - {type: muted, text: Reading pane}
-              - {type: title, text: Offer}
-              - {type: line}
-              - {type: line}
-      - type: section
-        target: behavior/states
-        name: State graph
-        children:
-          - {type: muted, text: "States"}
-          - type: row
-            children:
-              - {type: node, text: No message selected}
-              - {type: arrow, text: "→"}
-              - {type: active, text: Message selected}
   overview:
     type: panel
-    name: Navigator with an example product
+    name: Product overview
+    target: features/overview
+    children:
+      - {type: bar, text: Requirements Navigator}
+      - type: section
+        name: Main navigation
+        target: features
+        children:
+          - {type: text, text: "Overview   ·   Features   ·   Use cases   ·   Principles"}
+      - type: row
+        children:
+          - type: column
+            name: Product introduction
+            target: features/overview
+            children:
+              - {type: title, text: The problem}
+              - {type: line}
+              - {type: line}
+              - {type: title, text: Product vision}
+              - {type: line}
+          - type: column
+            name: Main features
+            target: features/branches
+            children:
+              - {type: muted, text: Main features}
+              - {type: text, text: Explore the product}
+              - {type: text, text: Examine product behavior}
+              - {type: text, text: Work with an agent}
+  feature:
+    type: panel
+    name: Reading a feature
+    target: reading
+    children:
+      - {type: bar, text: Requirements Navigator}
+      - type: row
+        children:
+          - type: column
+            name: Feature tree
+            target: tree
+            children:
+              - {type: muted, text: Feature tree}
+              - {type: text, text: Explore the product}
+              - {type: text, text: Browse the feature tree}
+              - {type: active, text: Read product descriptions}
+          - type: column
+            name: Feature description
+            target: reading/text
+            children:
+              - {type: title, text: Description}
+              - {type: line}
+              - {type: line}
+              - {type: muted, text: Requirements}
+              - {type: text, text: Read the sketch in context}
+              - {type: line}
+  behavior:
+    type: panel
+    name: Linked views of a selected case
     target: views/context
     children:
-      - {type: bar, text: "Mail   /   Messages"}
-      - type: row
-        name: Product wireframe
-        target: wireframes/arrangement
-        children:
-          - type: column
-            children:
-              - {type: muted, text: Inbox}
-              - {type: text, text: Offer}
-              - {type: text, text: Invoice}
-          - type: column
-            children:
-              - {type: muted, text: Reading pane}
-              - {type: line}
+      - {type: bar, text: Requirements Navigator}
       - type: section
-        target: behavior/states
-        name: State graph
+        name: Reading path
+        target: tree/selection
         children:
-          - {type: muted, text: "States"}
+          - {type: muted, text: "Examine product behavior  /  Keep views in sync"}
+          - {type: text, text: "Description   ·   Actions   ·   Decisions   ·   States"}
+      - type: section
+        name: Shared selection
+        target: views/context
+        children:
+          - {type: muted, text: Selected action}
           - type: row
             children:
-              - {type: node, text: No message selected}
+              - {type: active, text: Inspect a state, target: actions/selection}
               - {type: arrow, text: "→"}
-              - {type: node, text: Message selected}
+              - {type: node, text: No state selected yet, target: decisions/group}
+      - type: section
+        name: State transition
+        target: states/explicit
+        children:
+          - {type: muted, text: Reading position}
+          - type: row
+            children:
+              - {type: node, text: Feature in focus}
+              - {type: arrow, text: "→"}
+              - {type: active, text: State in focus}
+          - {type: text, text: Show the chosen state and its available actions.}

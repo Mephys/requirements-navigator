@@ -184,7 +184,7 @@ test('nested actions and decisions remain navigable', () => {
     render(navigator, p, {}),
     /Inspect an action[\s\S]+<ul class="tree">[\s\S]+Examine a possible outcome/,
   )
-  assert.equal(decisions(model.features.wireframes, undefined, 'inspect')[0].paths.length, 4)
+  assert.equal(decisions(model.features.reading, undefined, 'inspect')[0].paths.length, 4)
   assert.equal(
     available(model.features.views, 'feature').some(([k]) => k === 'inspect-action'),
     false,
@@ -255,7 +255,7 @@ test('references read as complete chapters without unrelated controls', () => {
       assert.ok(page.includes(entry.role || entry.title))
     assert.doesNotMatch(page, /<figure|class="tabs"|class="graph"/)
   }
-  const detail = { ...overview, trail: ['features', 'wireframes'], requirement: 'selection' }
+  const detail = { ...overview, trail: ['features', 'reading'], requirement: 'selection' }
   assert.equal(sketchFor(detail, navigator.presentation).name, undefined)
   assert.doesNotMatch(render(navigator, detail, {}), /<figure|class="tabs"/)
   assert.equal(
@@ -265,7 +265,8 @@ test('references read as complete chapters without unrelated controls', () => {
 })
 test('the product overview explains all main features and links to the reference sections', () => {
   const html = render(navigator, overview, {})
-  assert.match(html, /Imagine reviewing an inbox/)
+  assert.match(html, /The problem[\s\S]+Product vision/)
+  assert.match(html, /How this description is organized/)
   assert.match(html, /Product principles/)
   assert.match(html, /Use cases/)
   assert.match(html, /Examine product behavior/)
@@ -275,6 +276,20 @@ test('the product overview explains all main features and links to the reference
   assert.match(description, /A newcomer can read who uses the product/)
   assert.match(description, /Browse the feature tree/)
   assert.doesNotMatch(description, /data-go="view" data-key="states"/)
+})
+test('readers can find the structure of a specification in Principles and sketch rules in the description', () => {
+  const { model } = navigator
+  const principles = render(navigator, move(model, overview, 'section', 'principles'), {})
+  for (const key of ['introduction', 'use-cases', 'principles', 'structure', 'cases', 'transitions', 'illustrations']) {
+    assert.ok(principles.includes(model.principles[key].title))
+  }
+  assert.ok(!model.features.wireframes)
+  const reading = move(model, overview, 'branch', 'features/reading')
+  const description = render(navigator, reading, sketchFor(reading, navigator.presentation))
+  assert.match(description, /Read the sketch in context/)
+  assert.match(description, /Which selection determines the sketch/)
+  assert.doesNotMatch(description, /Bookshelf|Inbox/)
+  assert.deepEqual(pathTo(model, 'designs'), ['features', 'reading', 'designs'])
 })
 test('only relevant views are available, including after a state or action is selected', () => {
   const m = sample.model
@@ -291,13 +306,13 @@ test('only relevant views are available, including after a state or action is se
   assert.equal(resolvePosition(model, { ...focus('selected'), view: 'decisions' }).view, 'features')
 })
 test('older links recover the current parent path, explicit paths to shared features survive', () => {
-  const old = { ...overview, trail: ['wireframes'], requirement: 'selection' }
+  const old = { ...overview, trail: ['reading'], requirement: 'selection' }
   const resolved = resolvePosition(navigator.model, old)
-  assert.deepEqual(resolved.trail, ['features', 'wireframes'])
+  assert.deepEqual(resolved.trail, ['features', 'reading'])
   assert.equal(resolved.requirement, 'selection')
   const model = structuredClone(navigator.model)
-  model.features.wireframes.parents.push('behavior')
-  const alternate = move(model, overview, 'branch', 'behavior/wireframes')
-  assert.deepEqual(resolvePosition(model, alternate).trail, ['behavior', 'wireframes'])
+  model.features.reading.parents.push('behavior')
+  const alternate = move(model, overview, 'branch', 'behavior/reading')
+  assert.deepEqual(resolvePosition(model, alternate).trail, ['behavior', 'reading'])
   assert.throws(() => resolvePosition(model, { ...old, requirement: 'unrelated' }))
 })

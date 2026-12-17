@@ -15,6 +15,10 @@ The service listens on the loopback interface and can be reused across sessions.
 
 ## Review a feature
 
+The [three layout sketches](presentation/navigator/review/index.html) are a separate HTML and CSS review document. Open the file directly in a browser. Use the top strip to compare Overview, Feature and Behavior. The illustrated product controls are passive. The current viewer still uses its existing navigation.
+
+The overview introduces the problem and vision. In **Product principles**, read the first entries for definitions and examples of use cases, principles, features, actions, cases, transitions and sketches. **Explore the product → Read product descriptions** covers sketches in context.
+
 Start at **Overview** for the purpose, main capabilities, use cases and product principles. On a small screen, use **Feature tree** above the text. On a wide screen the tree stays on the left. An arrow changes which branches are visible. A name selects the feature. You can collapse the current branch and keep reading the same passage.
 
 The feature page shows the descriptions of the immediate subfeatures and the full text of its requirements. Select a requirement heading to focus that passage for discussion. Only views supported by the selected feature and state appear. The internal view name `features` refers to the reading view, labelled **Details** when graphs are available.
@@ -33,7 +37,7 @@ The viewer reads product files from `requirements/`. Use the local CLI from this
 node src/cli.js list
 node src/cli.js context
 node src/cli.js focus navigator feature:views state:feature view:states
-node src/cli.js focus navigator feature:wireframes requirement:selection
+node src/cli.js focus navigator feature:reading requirement:selection
 node src/cli.js focus navigator section:principles
 node src/cli.js focus navigator section:useCases
 node src/cli.js show navigator
@@ -50,7 +54,7 @@ Use the [Navigator’s requirements](requirements/navigator.yaml) as an example.
 
 Start with a title, purpose and optional feature descriptions. See [the example](requirements/navigator.yaml) for state and action IDs, cases and meaningful loops. An action can list `via` methods and an optional `parent` action. A case refers to an action or names an external `event`. The same case supplies the decision and state views. A missing transition makes no claim about state. Use `related` for links to shared features and `designs` for named design URLs.
 
-Optional [presentation files](presentation/navigator/sketches.yaml) bind feature IDs or `feature/state` pairs to named sketches. Repeat a name to share one sketch. The product overview, use cases, principles and individual requirement pages are text only. The viewer renders a limited vocabulary of passive HTML and CSS elements. A named part can refer to a feature or `feature/requirement` for annotation. Presentation files contain no executable markup.
+Optional [presentation files](presentation/navigator/sketches.yaml) bind the product overview (`/`), feature IDs or `feature/state` pairs to named sketches. Repeat a name to share one sketch. The current viewer only renders feature and state bindings. Use cases and principles are text chapters. The viewer renders a limited vocabulary of passive HTML and CSS elements. A named part can refer to a feature or `feature/requirement` for annotation. Presentation files contain no executable markup.
 
 ## Verify
 
