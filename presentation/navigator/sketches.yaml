@@ -1,0 +1,67 @@
+bindings:
+  views: overview
+  views/feature: overview
+  views/state: workspace
+  wireframes: workspace
+  states: workspace
+sketches:
+  workspace:
+    type: panel
+    name: Navigator with an example product
+    target: views/context
+    children:
+      - {type: bar, text: "Mail   /   Messages"}
+      - type: row
+        name: Product wireframe
+        target: wireframes/arrangement
+        children:
+          - type: column
+            children:
+              - {type: muted, text: Inbox}
+              - {type: active, text: Offer}
+              - {type: text, text: Invoice}
+          - type: column
+            children:
+              - {type: muted, text: Reading pane}
+              - {type: title, text: Offer}
+              - {type: line}
+              - {type: line}
+      - type: section
+        target: behavior/states
+        name: State graph
+        children:
+          - {type: muted, text: "States"}
+          - type: row
+            children:
+              - {type: node, text: No message selected}
+              - {type: arrow, text: "→"}
+              - {type: active, text: Message selected}
+  overview:
+    type: panel
+    name: Navigator with an example product
+    target: views/context
+    children:
+      - {type: bar, text: "Mail   /   Messages"}
+      - type: row
+        name: Product wireframe
+        target: wireframes/arrangement
+        children:
+          - type: column
+            children:
+              - {type: muted, text: Inbox}
+              - {type: text, text: Offer}
+              - {type: text, text: Invoice}
+          - type: column
+            children:
+              - {type: muted, text: Reading pane}
+              - {type: line}
+      - type: section
+        target: behavior/states
+        name: State graph
+        children:
+          - {type: muted, text: "States"}
+          - type: row
+            children:
+              - {type: node, text: No message selected}
+              - {type: arrow, text: "→"}
+              - {type: node, text: Message selected}

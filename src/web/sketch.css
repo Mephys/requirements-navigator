@@ -1,0 +1,137 @@
+figcaption {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  gap: 8px;
+  padding: 0 16px;
+}
+.note {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+}
+.note:hover {
+  background: var(--wash);
+}
+.canvas {
+  container-type: inline-size;
+  background: radial-gradient(#374345 0.7px, transparent 0.9px) 0 1px / 13px 13px;
+  padding: clamp(15px, 3vw, 28px);
+  border-radius: 0 0 14px 14px;
+}
+.s-panel {
+  font-size: clamp(12px, 3.15cqw, 15px);
+  border: 1px solid #58696b;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--raised);
+  box-shadow: 0 6px 15px #10161730;
+}
+.s-bar {
+  padding: 0.75em 1em;
+  font-weight: 600;
+  border-bottom: 1px solid #485758;
+  background: #222a2c;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.s-bar:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.s-row {
+  display: flex;
+  align-items: stretch;
+}
+.s-column {
+  width: 42%;
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  min-height: 9em;
+}
+.s-column + .s-column {
+  width: 58%;
+  border-left: 1px solid #485758;
+}
+.s-title {
+  font-size: 1.24em;
+  font-weight: 650;
+}
+.s-muted {
+  font-size: 0.87em;
+  color: var(--muted);
+}
+.s-text {
+  color: var(--copy);
+}
+.s-active {
+  background: #204943;
+  color: var(--accent);
+  border-radius: 5px;
+  font-weight: 600;
+}
+.s-column .s-active {
+  padding: 0.2em 0.5em;
+  margin-inline: -0.5em;
+}
+.s-line {
+  margin-top: 0.25em;
+  height: 3px;
+  background: #546567;
+  border-radius: 3px;
+  width: 90%;
+}
+.s-line:last-child {
+  width: 62%;
+}
+.s-section {
+  border-top: 1px solid #485758;
+  padding: 0.7em 1em 1em;
+  background: #222a2c;
+}
+.s-section .s-row {
+  align-items: stretch;
+  gap: 0.75em;
+  margin-top: 0.5em;
+}
+.s-section .s-active,
+.s-node {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  flex: 1;
+  font-size: 0.92em;
+  border: 1px solid #576d6e;
+  border-radius: 7px;
+  padding: 0.55em;
+}
+.s-section .s-active {
+  border-color: var(--accent);
+}
+.s-arrow {
+  color: var(--accent);
+  font-size: 1.3em;
+  align-self: center;
+}
+@media (max-width: 780px) {
+  .canvas {
+    padding: 14px;
+  }
+  .s-panel {
+    font-size: 12px;
+  }
+  .s-column {
+    min-height: 0;
+    padding: 0.75em 1em;
+    gap: 0.3em;
+  }
+}

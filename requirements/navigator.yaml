@@ -1,0 +1,398 @@
+title: Requirements Navigator
+description: |-
+  The Requirements Navigator gives product owners, developers and AI agents a shared description of a product. Start with what people want to accomplish, then follow a feature from its purpose to the behavior expected in a particular situation.
+
+  Imagine reviewing an inbox. A sketch shows where the message appears. The state graph shows what changes when someone selects a message. The decision tree explains what happens under different conditions. You can inspect each outcome without running the application.
+
+  A product can start with just a few sentences. As questions arise, discuss the relevant passage or sketch with an agent. The agent records agreed changes in the product files, and you review them in the same place.
+purpose: Help people agree on how a product should work before they build it.
+
+useCases:
+  develop:
+    role: Requirements engineer
+    goal: Follow the relationships between requirements and develop the product with an agent.
+  architecture:
+    role: Architect
+    goal: Identify capabilities, responsibilities and relationships at a level that supports architectural decisions without getting lost in implementation details.
+  learn:
+    role: New team member
+    goal: Start with the purpose of the product and follow one feature at a time without having to understand the entire application.
+  implement:
+    role: Software developer
+    goal: Find the paths, conditions, states and transitions relevant to the feature being implemented.
+  specify:
+    role: Requirements engineer defining behavior
+    goal: Work through the outcomes of each action, including exceptions and situations where the user cannot continue.
+
+features:
+  features:
+    title: Explore the product
+    description: Start with the purpose of the product. Follow a branch of the feature tree to discover what people can do and how the features fit together.
+    actions:
+      open:
+        title: Open a feature
+      return:
+        title: Return to a parent
+    cases:
+      enter:
+        action: open
+        when: The feature has subfeatures.
+        then: Show its description and immediate branches. Start with no state or action selected.
+      leaf:
+        action: open
+        when: Only a description is available.
+        then: Show the description and keep the path back to the product visible.
+      up:
+        action: return
+        then: Show the selected ancestor and its immediate branches.
+    requirements:
+      overview:
+        title: What the overview explains
+        description: A newcomer can read who uses the product, what they can accomplish and why it matters. Each main feature has a short explanation and a link to its own description.
+      branches:
+        title: Feature descriptions
+        description: Selecting a feature in the tree shows what it does and which features it contains. A newcomer can follow the description without reading the code or opening the detailed decisions and states.
+      zoom:
+        title: Moving between levels
+        description: A reader can follow a single branch into more detail and return to a broader level without losing their bearings.
+      incomplete:
+        title: Incomplete specifications
+        description: >-
+          A product can initially consist of a purpose statement and a small set of feature descriptions.
+          Readers can navigate these features even when no wireframes, actions, decisions or states have been defined.
+          For example, a product may contain a fully specified messaging feature and a settings feature described in a single sentence.
+          Both remain accessible through the same feature tree.
+
+  tree:
+    parents: [features]
+    title: Browse the feature tree
+    description: Explore the structure of the product while keeping the current passage in view. Expand a branch to see its subfeatures or select a name to read about it.
+    requirements:
+      branches:
+        title: Show where the tree continues
+        description: Only a feature with subfeatures has an expand control. Actions and individual requirements belong to the feature they describe.
+      selection:
+        title: Keep the reading position
+        description: Opening or closing a branch leaves the selected passage, sketch and graph unchanged. The path above the description identifies the selected feature even if a parent is collapsed.
+    actions:
+      expand:
+        title: Expand a branch
+      collapse:
+        title: Collapse a branch
+      select:
+        title: Select a feature
+    cases:
+      reveal:
+        action: expand
+        then: Show the child features beneath their parent. Keep the current selection.
+      hide:
+        action: collapse
+        then: Hide the descendants of this branch. Other branches keep their expansion state.
+      read:
+        action: select
+        then: Display the chosen feature and its description. Leave the branch open or closed as it was.
+
+  reading:
+    parents: [features]
+    title: Read product descriptions
+    description: Read a feature in context. Its description explains the capability, its subfeatures describe the parts, and its requirements specify what the product must do.
+    requirements:
+      text:
+        title: Read without opening each requirement
+        description: Show the text of each requirement with its title. Selecting a requirement gives the reader and the agent a shared reference to that passage.
+      reference:
+        title: Read use cases and principles
+        description: Use cases describe who uses the product and why. Product principles explain the choices that apply across features. Both are readable as text without a sketch or graph.
+    actions:
+      read:
+        title: Open a description
+    cases:
+      overview:
+        action: read
+        when: The reader opens the product overview.
+        then: Show the product description, purpose and main capabilities with links to use cases and principles.
+      chapter:
+        action: read
+        when: The reader opens a feature with no further detail.
+        then: Show its description and navigation path without empty panels.
+
+  wireframes:
+    parents: [features]
+    title: View the product layout
+    description: A wireframe shows the product screen for the selected feature or state. It shows where elements appear and how they relate to each other.
+    actions:
+      inspect:
+        title: Inspect a product state
+      annotate:
+        title: Annotate a sketch
+    cases:
+      mapped:
+        action: inspect
+        when: The state has its own sketch.
+        then: Show the matching sketch alongside the selected graph.
+      shared:
+        action: inspect
+        when: A sketch explicitly covers several states, including the selected one.
+        then: Reuse that sketch and update the description.
+      missing:
+        action: inspect
+        when: Other sketches exist for this feature, but none covers this state.
+        then: Remove the previous sketch and show “No sketch for this state.” above the graph. Use the available space for the graph and description.
+      unillustrated:
+        action: inspect
+        when: The feature has no sketches.
+        then: Show the description and graph without a placeholder or a missing sketch notice.
+      comment:
+        action: annotate
+        then: Identify the element and its requirement for the agent. Preserve the current reading position.
+    requirements:
+      arrangement:
+        title: Layout and context
+        description: Use the Navigator’s visual style to sketch the product layout. For example, show the message list on the left and the selected message in a reading pane on the right.
+      location:
+        title: Active detail
+        description: When a reader explores a detail, show where it belongs in the larger view. A highlight can identify the area under discussion without reproducing the product’s selection effects.
+      links:
+        title: Navigation and annotation
+        description: Readers navigate through the trees and the state graph. The wireframe follows their selection. Readers can annotate an element in the sketch. Clicking it neither navigates to another requirement nor performs a product action.
+      reuse:
+        title: When the wireframe changes
+        description: Show a different sketch when the selected state has a different layout or reveals an important part of the screen. Keep the same sketch when only the data or visual feedback changes.
+      selection:
+        title: Which selection determines the sketch
+        description: Opening a feature shows its overview sketch if available. Choosing a state shows only a sketch linked to that state. Inspecting an action or a possible outcome leaves the current sketch in place.
+
+  actions:
+    parents: [behavior]
+    title: Explore actions
+    description: Open the action tree to see what a user can do in the selected situation. Follow a branch to inspect an action or its submenu.
+    related: [concepts, behavior]
+    actions:
+      inspect:
+        title: Inspect an action
+      outcome:
+        title: Examine a possible outcome
+        parent: inspect
+    cases:
+      select:
+        action: inspect
+        then: Show the action description and its possible outcomes. Keep the source state selected.
+      result:
+        action: outcome
+        then: Show the condition and result without performing the action.
+    requirements:
+      selection:
+        title: Available actions
+        description: The tree lists the actions available for the current feature and state. Selecting an action shows its requirements and the transitions it can cause. The Navigator does not perform the action.
+      nested:
+        title: Nested menus
+        description: Show a submenu beneath the action that opens it so the path to each choice is clear.
+      access:
+        title: Ways to invoke an action
+        description: Describe the action once and list the ways to invoke it. For example, a mouse click, a key press and a hand gesture can all select a message.
+
+  concepts:
+    parents: [actions]
+    title: Reuse interaction concepts
+    description: Describe a recurring interaction once and refer to it wherever it is used. Each instance can offer a different set of actions.
+    requirements:
+      standalone:
+        title: Standalone explanation
+        description: A reusable concept has its own description, schematic illustration and behavioral specification.
+      references:
+        title: Shared references
+        description: Multiple features can point to the same concept. A reader can study how the interaction works independently of the feature that uses it.
+
+  behavior:
+    title: Examine product behavior
+    description: Follow an action through its possible outcomes. Decision trees and state graphs make detailed behavior available when it matters.
+    requirements:
+      decisions:
+        title: Decisions
+        description: Open the decision tree for an action to compare the conditions that lead to different outcomes. Each path shows the triggering event, the relevant condition and the observable result.
+      states:
+        title: States and transitions
+        description: The state graph shows the states relevant to the selected feature and the events that connect them. Select a state to inspect that situation. A loop shows when an event leaves the state unchanged, even if the data changes.
+      exceptions:
+        title: Exceptions and dead ends
+        description: Examine exceptional situations and paths where a person cannot continue. Determine the expected behavior during requirements development.
+
+  states:
+    parents: [behavior]
+    title: Inspect product states
+    description: Follow an event from its starting state to its result. A loop makes it clear when the product stays in the same state even though its data changes.
+    requirements:
+      explicit:
+        title: Follow the recorded transitions
+        description: Draw a transition only when a case identifies a source and a destination. A case with no transition still contributes its outcome to the decision tree.
+      inspection:
+        title: Inspect a destination
+        description: Selecting an event explains the outcome. Selecting its destination shows the new situation and the actions available there.
+
+  decisions:
+    parents: [behavior]
+    title: Compare possible outcomes
+    description: Find the conditions that lead to different results for the same action or external event. Read each condition together with its observable outcome.
+    requirements:
+      group:
+        title: Group cases by trigger
+        description: Show the action or event once above its possible outcomes. A reader can inspect a result without changing the product state being examined.
+      example:
+        title: Example of a decision
+        description: When a reader selects a state, the Navigator may have a matching sketch, a sketch for another state only, or no sketches for the feature. Each case calls for a different presentation.
+
+  views:
+    parents: [behavior]
+    title: Keep views in sync
+    description: Choose a feature, inspect a state and explore the available actions. The description and any related wireframe follow the same selection.
+    states:
+      feature:
+        title: Feature in focus
+        description: The reader is exploring a feature without selecting any of its states.
+      state:
+        title: State in focus
+        description: The reader has explicitly selected a product state within the current feature.
+    actions:
+      inspect:
+        title: Inspect a state
+      switch:
+        title: Switch views
+      browse:
+        title: Open another feature
+      inspect-action:
+        title: Inspect an available action
+        states: [state]
+    cases:
+      first:
+        action: inspect
+        when: No state is selected yet.
+        then: Show the chosen state, its available actions and any matching sketch.
+        state: { subject: Reading position, from: feature, to: state }
+      change:
+        action: inspect
+        when: The reader selects a different state of the same feature.
+        then: Update the state description, available actions and sketch without changing the feature.
+        state: { subject: Reading position, from: state, to: state }
+      tabs:
+        action: switch
+        when: A state is selected.
+        then: Preserve the feature, selected state and sketch when switching between views.
+        state: { subject: Reading position, from: state, to: state }
+      navigate:
+        action: browse
+        when: A state is selected in the previous feature.
+        then: Show the new feature without carrying over the previous state, action or outcome.
+        state: { subject: Reading position, from: state, to: feature }
+      examine:
+        action: inspect-action
+        then: Show the action and its possible outcomes. Keep the inspected state and its sketch.
+        state: { subject: Reading position, from: state, to: state }
+    requirements:
+      availability:
+        title: Show relevant views
+        description: Offer the state graph when states are defined, the action tree when actions are available, and the decision tree when there are outcomes to inspect. A feature with only text needs no view switcher.
+      context:
+        title: Shared context
+        description: Switching between the feature tree, state graph, action tree and decision tree preserves the current feature and any selected state. Opening another view alone does not change the wireframe.
+      example:
+        title: Example of selecting a message
+        description: In this example, the reading pane is empty until a message is selected. Choose “Message selected” in the state graph to see the message on the right. Open the action tree to inspect “Select another message”. The graph shows a loop because a message is still selected. The description explains that the content changes. The wireframe stays the same.
+      independent:
+        title: Navigation without a wireframe
+        description: Readers can explore features, states, actions, decisions and their descriptions even when a feature has no wireframe or no user interface.
+      screen:
+        title: Different screen sizes
+        description: Keep the active tree or graph separate from the product sketch. On a narrow screen, show it below the sketch. On a wide screen, readers can see both side by side.
+
+  agents:
+    title: Work with an agent
+    description: Discuss a specific requirement or sketch in chat. The agent can locate the passage, update the agreed behavior and bring you back to the result.
+    requirements:
+      projects:
+        title: Starting a project
+        description: An agent can create a requirements project or open an existing one from a conversation.
+      development:
+        title: Developing requirements
+        description: >-
+          The product owner describes the intended product, its goals and the interactions they consider important.
+          The requirements agent develops these ideas into a coherent specification.
+          It identifies missing behavior, explores alternative paths and resolves routine details within the authority delegated by the product owner.
+          Questions that require a product decision are raised when they become relevant to the work at hand.
+      discuss:
+        title: Discussing an element
+        description: A person can annotate a visual element without changing the current selection. The agent can identify the corresponding requirement without relying on the history of a particular chat.
+      changes:
+        title: Reviewing a change
+        description: People describe changes in conversation. The agent updates the requirements after agreement and the reviewer can see the revised result without filling out a form.
+
+  discussion:
+    parents: [agents]
+    title: Discuss a requirement
+    description: Share a passage or a marked area of a sketch with the agent. A precise reference lets both of you discuss the same detail, even in a new conversation.
+    actions:
+      focus:
+        title: Select a passage
+      comment:
+        title: Comment on a sketch
+    cases:
+      locate:
+        action: focus
+        then: The agent can identify the product, feature path and selected passage.
+      identify:
+        action: comment
+        then: The annotation identifies the sketch and the element under discussion. The reading position stays the same.
+
+  review:
+    parents: [agents]
+    title: Review a change
+    description: Read the updated requirements in the Navigator after an agent saves an agreed change. Continue from the same passage if it still exists.
+    requirements:
+      agreement:
+        title: Keep proposals separate from changes
+        description: A comment starts a discussion. The agent changes the product description only after agreement or within authority the owner has delegated.
+      concurrent:
+        title: Keep other edits
+        description: If a second agent has already saved a change, the first agent must read the latest text and merge the edits before saving.
+
+  designs:
+    parents: [wireframes]
+    title: Link design material
+    description: A feature or interaction concept can refer to more detailed visual material as the product evolves.
+    requirements:
+      attachments:
+        title: Related designs
+        description: A reader can follow a reference to a design, prototype or screenshot associated with the selected feature or concept.
+      independence:
+        title: Independent evolution
+        description: Design material can change independently of the underlying requirements.
+
+principles:
+  refinement:
+    title: Progressive refinement
+    description: >-
+      Requirements evolve from an initial product idea into a detailed specification.
+      Different parts of the same product may have different levels of detail.
+      A product owner can describe an intended capability without specifying every interaction, condition or exceptional situation.
+      Detailed behavior is developed as the need arises.
+      Before a feature is implemented, its requirements must define the expected behavior sufficiently for developers to implement it without making product decisions.
+  persistence:
+    title: Lasting product knowledge
+    description: Store requirements in human-readable YAML that agents can use independently of the viewer. Keep the product model, presentation and application code separate.
+  continuity:
+    title: Continuity across sessions
+    description: Make the product available across sessions without tying it to a specific conversation.
+  self:
+    title: The Navigator describes itself
+    description: Manage the requirements of the Navigator using the same model used for other products.
+  clarity:
+    title: Low effort for the reviewer
+    description: A reader can follow a feature from the overview without inspecting every condition or transition. Keep detailed behavior available on demand and the Navigator economical to maintain.
+  language:
+    title: Shared language
+    description: Write product content and development artifacts in English. Use German in conversation unless the owner specifies otherwise.
+  roles:
+    title: Responsibility for behavior
+    description: People and agents can take on the review roles. Agents maintain the requirements. Business behavior is decided during requirements development. Architects and developers implement the specified behavior without inventing additional rules.
+  boundaries:
+    title: Scope of a wireframe
+    description: Use a representative sketch to explain spatial relationships. Describe feedback such as a button turning red on hover or a row gaining a highlight in words. Keep detailed design separate and avoid implementing product behavior in the sketch.

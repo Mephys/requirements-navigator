@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Requirements Navigator</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/sketch.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#204b45" />
+            <path d="M9 8v12q0 4 4 4h9M9 15h10" stroke="#92e7d2" stroke-width="2" fill="none" />
+            <g fill="#92e7d2">
+              <circle cx="9" cy="8" r="2.6" />
+              <circle cx="19" cy="15" r="2.6" />
+              <circle cx="23" cy="24" r="2.6" />
+            </g>
+          </svg>
+          Requirements Navigator
+        </div>
+        <label class="picker" hidden><select aria-label="Product" id="products"></select></label>
+        <button id="comment" class="primary">Comment</button>
+      </div>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <div class="layout">
+      <button id="browse" aria-controls="outline" aria-expanded="false">Feature tree</button>
+      <nav id="outline" aria-label="Product navigation"></nav>
+      <main id="main" oai-annotation-container></main>
+    </div>
+  </body>
+</html>
