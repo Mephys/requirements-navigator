@@ -533,6 +533,30 @@ features:
     description: In Codex, the chat on the left and the Navigator on the right refer to the same specification. You browse the product directly and make changes through the AI agent, either in chat or by annotating a sketch.
     related: [projects]
 
+  setup:
+    parents: [agents]
+    title: Set up the Navigator with Codex
+    description: Ask Codex to set up the Navigator once. In another local project, you can then ask Codex to open the Navigator without supplying its installation path.
+    requirements:
+      shared:
+        title: Use the Navigator across projects
+        description: One installation makes the Navigator command and a personal Codex skill available across local projects. Product repositories need no additional agent instructions.
+      browser:
+        title: Read without a chat
+        description: A reader can also open the local viewer in a regular browser and navigate the specifications without an AI chat pane.
+    actions:
+      install:
+        title: Ask Codex to install the Navigator
+      open:
+        title: Ask Codex to open the Navigator
+    cases:
+      installed:
+        action: install
+        then: The agent can run the Navigator from another project and retrieve the instructions for the installed version.
+      opened:
+        action: open
+        then: Start or reuse the local viewer and open it beside the conversation when the right pane is available. Otherwise, provide the local link.
+
   conversation:
     parents: [agents]
     title: Develop requirements through conversation

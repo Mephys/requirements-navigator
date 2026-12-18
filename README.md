@@ -2,67 +2,33 @@
 
 Explore a software specification one feature at a time. Follow an action through its possible outcomes, inspect state transitions and share the exact requirement you are reading with an AI agent.
 
-Consider a customer who asks to cancel an order. Has the warehouse started packing it? Has the carrier already collected it? Should the shop issue a refund? The included [fictional shop](examples/online-shop/requirements/shop.yaml) describes five outcomes for the same action. The Navigator builds its decision tree and state graph from those cases.
+## Getting started with Codex
 
-## Run locally
+Open a local project in the Codex desktop app. Ask Codex to set up the Navigator once for your user account.
 
-Use Node.js 20 or newer. From the repository root, run
+> Clone https://github.com/Mephys/requirements-navigator next to my project, or reuse my existing clone. Check for Node.js 20 or newer and npm. Run `npm run setup` from the Navigator repository. Verify that `requirements-navigator help` works from my project, then start the Navigator and open it in the right pane.
 
-```sh
-npm ci --ignore-scripts
-npm start
-```
+Setup links the `requirements-navigator` command to the clone and installs a personal Codex skill. Keep the clone in place. If the skill does not appear in a new chat, restart Codex.
 
-Open [the viewer](http://127.0.0.1:43131/) in a browser or in the right pane of Codex. On Windows, [Start.cmd](Start.cmd) installs the dependency if needed and opens the viewer.
+### Try an example
 
-The local service listens on the loopback interface. `npm start` starts it in the background or reuses the running instance. For a foreground session, run `node src/server.js` instead when the port is free. Press Ctrl+C to stop the foreground service.
+> Open the fictional online shop in Requirements Navigator. Show me what happens if I cancel an order after the carrier has collected it.
 
-## Try a cancellation
+### Work on your own product
 
-1. Choose **Fictional example · Online shop** from the project menu.
-2. Open **Cancel an order**. In **Actions**, select **Request cancellation**.
-3. In **Decisions**, compare the five outcomes. Choose the case where the carrier has collected the parcel.
-4. In **States**, follow the loop at **Shipped**. The order stays shipped and the customer can request a return.
+In any local project, ask Codex to use the current repository.
 
-Switch back to **Requirements Navigator** to browse the [specification of the Navigator itself](requirements/navigator.yaml). Expand a branch with its arrow or select its name to read the description. On narrow screens, open **Feature tree** above the text.
+> Add this repository to Requirements Navigator. Open its specification or help me start one if it has none.
 
-## Work with an agent
+The Navigator remembers the folder on your machine. Each `requirements/*.yaml` file in that repository appears as a separate product in the menu. Requirements and sketches stay with the project. To remove a folder from the menu, ask Codex to forget it. Its files stay in place.
 
-Use the viewer to select a passage. In Codex, use **Comment** or annotate part of a sketch to discuss it in chat. You can also share a page link. The local CLI lets an agent read the current selection and focus the viewer on a different passage.
+### Continue later
 
-```sh
-node src/cli.js list
-node src/cli.js focus shop feature:cancellation case:shipped view:decisions
-node src/cli.js context
-node src/cli.js focus navigator feature:sketches
-node src/cli.js show navigator
-```
+> Open Requirements Navigator and pick up where we left off.
 
-The browser and CLI share one reading position per workspace. Read `context` again whenever a request depends on the selected passage.
+## Read in a browser
 
-For an agreed change, use the revision from `show`. Copy the relevant requirements file to a unique draft under `.local/`, edit the draft and apply it with `node src/cli.js apply <id> <revision> .local/<draft>.yaml`. A stale revision is rejected. Compare the latest source with the draft before retrying. Run `node src/cli.js validate <id>` and focus the changed passage for review.
-
-## Project files
-
-| Project | Requirements | Optional sketches |
-| --- | --- | --- |
-| Requirements Navigator | [Specification](requirements/navigator.yaml) | [Presentation](presentation/navigator/sketches.yaml) |
-| Fictional online shop | [Specification](examples/online-shop/requirements/shop.yaml) | [Presentation](examples/online-shop/presentation/shop/sketches.yaml) |
-
-Each specification uses stable identifiers for features, actions, states and cases. A case records an action or event, a condition when needed and an observable result. A recorded transition can return to the same state. With no transition, the case makes no claim about the state.
-
-The current viewer discovers files in the local `requirements/` folder and in `examples/*/requirements/`. Opening arbitrary external repositories in place is planned. The `create` command currently writes to this checkout. Keep private specifications out of the public repository.
-
-## Implementation and design
-
-The [architecture notes](ARCHITECTURE.md) describe how the viewer and CLI work together. The [layout sketches](presentation/navigator/review/index.html) show the proposed overview, feature and behavior pages. Open the HTML file locally to compare them. The current viewer shows one behavior graph at a time.
-
-## Verify
-
-```sh
-npm test
-npm run check
-```
+You can also read the specifications in a regular browser without an AI chat pane. With Node.js 20 or newer and npm installed, run `npm ci --ignore-scripts` once in the clone, then `npm start` and open [the local viewer](http://127.0.0.1:43131/). On Windows, [Start.cmd](Start.cmd) handles these steps.
 
 ## License
 
