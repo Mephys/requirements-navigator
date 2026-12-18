@@ -265,8 +265,8 @@ test('references read as complete chapters without unrelated controls', () => {
 })
 test('the product overview explains all main features and links to the reference sections', () => {
   const html = render(navigator, overview, {})
-  assert.match(html, /The problem[\s\S]+Product vision/)
-  assert.match(html, /How this description is organized/)
+  assert.match(html, /Motivation[\s\S]+Product vision/)
+  assert.doesNotMatch(html, /How this description is organized/)
   assert.match(html, /Product principles/)
   assert.match(html, /Use cases/)
   assert.match(html, /Examine product behavior/)
@@ -297,7 +297,19 @@ test('the two review sketches refer to existing requirements and use the authore
   const [intro, feature] = source.split('<article id="behavior">')[0].split('<article id="feature">')
   const { model } = navigator
   for (const paragraph of model.description.split('\n\n')) assert.ok(intro.includes(paragraph), paragraph)
-  assert.doesNotMatch(intro, /Main features|class="branch"/)
+  assert.match(intro, /<h1>Requirements Navigator<\/h1>\s*<p [^>]+>[^<]+<\/p>\s*<figure /)
+  assert.match(intro, /<\/figure>\s*<section [^>]+>\s*<h2>Motivation<\/h2>[\s\S]+<h2>Product vision<\/h2>[\s\S]+<h2>Main use cases<\/h2>/)
+  assert.doesNotMatch(intro, /Main features|class="branch"|How this description is organized/)
+  let last = intro.indexOf('<h2>Main use cases</h2>')
+  assert.deepEqual(Object.keys(model.useCases), ['develop', 'architecture', 'learn', 'implement', 'specify'])
+  for (const [id, { goal }] of Object.entries(model.useCases)) {
+    const [heading, text] = goal.split('\n\n')
+    const entry = intro.indexOf(`"useCase":"${id}"`, last)
+    const title = intro.indexOf(`<h3>${heading}</h3>`, entry)
+    const body = intro.indexOf(`<p>${text}</p>`, title)
+    assert.ok(entry > last && title > entry && body > title, id)
+    last = body
+  }
   assert.ok(feature.includes(model.features.sketches.description))
   for (const requirement of Object.values(model.features.sketches.requirements)) {
     assert.ok(feature.includes(requirement.description), requirement.title)

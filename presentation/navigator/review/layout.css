@@ -68,6 +68,11 @@ h3 { font-size: 16px; font-weight: 600 }
 p { color: var(--copy); text-wrap: pretty; max-width: 76ch }
 p + p { margin-top: 9px }
 .summary { font-size: 16px; margin-bottom: 21px }
+#overview .page { max-width: 82ch; margin-inline: auto; box-sizing: content-box }
+#overview .page > section { margin-top: 28px }
+#overview .legend { font-style: italic }
+#overview .item p { font-size: inherit; margin-top: 6px }
+#overview .item h3 { color: var(--accent) }
 .layout { display: grid; gap: 26px; align-items: start }
 .stack { display: grid; gap: 19px }
 .sheet { overflow: hidden; border-radius: 13px; border: 1px solid #435355; background: var(--panel) }

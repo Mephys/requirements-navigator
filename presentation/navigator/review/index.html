@@ -51,66 +51,70 @@
         </header>
         <div class="page">
           <h1>Requirements Navigator</h1>
-          <p class="summary" oai-annotatable="Working with AI" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"agents"}'>The Requirements Navigator is designed for use in Codex. You read the specification on the right and work with an AI agent in the chat on the left. To change a requirement, describe the change in chat or annotate the relevant part of a sketch.</p>
-          <div class="layout">
-            <div class="stack">
-              <section oai-annotatable="The problem" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/overview"}'>
-                <h2>The problem</h2>
-                <p>
-                  Traditional requirements documents force readers to build a mental model of an application from text. As the application grows, understanding how features, actions and conditions relate becomes increasingly difficult.
-                </p>
-                <p>
-                  Humans and AI agents can read the same specification and still imagine different products. These misunderstandings often become apparent only after implementation.
-                </p>
-              </section>
-              <section oai-annotatable="Product vision" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/overview"}'>
-                <h2>Product vision</h2>
-                <p>
-                  The Requirements Navigator makes software requirements accessible to humans and AI agents through a shared, navigable product model.
-                </p>
-                <p>
-                  It enables people to explore, understand and evolve a product before its implementation. AI agents maintain the underlying requirements and assist in defining detailed behavior.
-                </p>
-                <p>
-                  The primary goals are to reduce misunderstandings, minimize the human effort required to manage requirements and improve the quality of subsequent architectural and implementation decisions.
-                </p>
-              </section>
-              <section oai-annotatable="How this description is organized" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/navigation"}'>
-                <h2>How this description is organized</h2>
-                <p>Open the feature tree to follow one part of the product. Use cases describe who uses it and why. Principles explain the choices behind the product. Global requirements apply across features.</p>
-              </section>
+          <p class="summary" oai-annotatable="Product introduction" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"overview/introduction"}'>The Requirements Navigator is an AI-assisted tool for defining, exploring and developing software products. Designed for use within Codex, it combines a visual representation of the product with an AI agent that maintains its requirements through conversation and annotations.</p>
+          <figure class="sheet" oai-annotatable="Sketch – Requirements Navigator within Codex" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"overview/introduction"}'>
+            <div class="caption">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layout"/></svg>Sketch – Requirements Navigator within Codex<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-comment"/></svg>
             </div>
-            <div class="stack">
-              <section oai-annotatable="Working together in Codex" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"overview/introduction"}'>
-                <h2>Working together in Codex</h2>
-                <p>A new team member can follow one feature at a time. An architect can compare responsibilities across features. A developer can trace the outcomes of an action. A requirements engineer can discuss a specific passage with the agent, as in this example.</p>
-              </section>
-              <figure class="sheet" oai-annotatable="Discussing a requirement in Codex" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"overview"}'>
-                <div class="caption">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layout"/></svg>Discussing a requirement in Codex<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-comment"/></svg>
+            <div class="canvas">
+              <div class="mini mini-body conversation">
+                <div oai-annotatable="Codex chat" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"conversation"}'>
+                  <strong>Codex chat</strong>
+                  <div class="question">What opens when I switch projects?</div>
+                  <div class="reply">The new product’s overview. Your previous selection clears.</div>
                 </div>
-                <div class="canvas">
-                  <div class="mini mini-body conversation">
-                    <div oai-annotatable="Codex chat" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"conversation"}'>
-                      <strong>Codex chat</strong>
-                      <div class="question">What opens when I switch projects?</div>
-                      <div class="reply">The new product’s overview. Your previous selection clears.</div>
-                    </div>
-                    <div oai-annotatable="Selected requirement" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"discussion"}'>
-                      <strong class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tree"/></svg> Navigator</strong>
-                      <div class="crumb">Manage projects <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></div>
-                      <strong>Open and switch projects</strong>
-                      <i class="line"></i><i class="line"></i>
-                      <div class="selection" oai-annotatable="Where a project opens" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"switch/destination"}'>
-                        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-comment"/></svg> Where a project opens
-                      </div>
-                    </div>
+                <div oai-annotatable="Selected requirement" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"discussion"}'>
+                  <strong class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tree"/></svg> Navigator</strong>
+                  <div class="crumb">Manage projects <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></div>
+                  <strong>Open and switch projects</strong>
+                  <i class="line"></i><i class="line"></i>
+                  <div class="selection" oai-annotatable="Where a project opens" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"switch/destination"}'>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-comment"/></svg> Where a project opens
                   </div>
                 </div>
-                <figcaption class="legend">The reviewer asks what opens when they switch projects. The agent can see the selected requirement and show an agreed change in the same place.</figcaption>
-              </figure>
+              </div>
             </div>
-          </div>
+            <figcaption class="legend">Discuss the product with your AI agent on the left while exploring its requirements on the right. Annotate individual elements to discuss or refine them directly.</figcaption>
+          </figure>
+          <section oai-annotatable="Motivation" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/overview"}'>
+            <h2>Motivation</h2>
+            <p>Requirements engineering is expensive. Creating and maintaining a comprehensive description of a software product requires considerable effort throughout its development.</p>
+            <p>In practice, many requirements take their final shape during development, when domain experts and software developers work through the details together. Capturing these decisions in a consistent product model and keeping that model aligned with development has often been prohibitively expensive.</p>
+            <p>AI fundamentally changes the economics of this process. It can generate, organize and maintain large amounts of information at a fraction of the human effort previously required.</p>
+            <p>However, our ability to absorb and mentally organize that information remains limited. Even a carefully written specification becomes difficult to navigate as the product grows. Readers have to reconstruct the application in their minds, remember relationships between distant passages and imagine how individual decisions affect the product as a whole.</p>
+            <p>The more information AI produces, the more important this limitation becomes.</p>
+          </section>
+          <section oai-annotatable="Product vision" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/overview"}'>
+            <h2>Product vision</h2>
+            <p>The Requirements Navigator acts like a magnifying glass for a software product.</p>
+            <p>You can examine a single detail while retaining a sense of where it belongs. You can stay at the level of the overall product, explore an individual feature or zoom in until you reach the conditions and state transitions governing a particular action.</p>
+            <p>A deliberately minimal visual representation and the connections between individual requirements make it possible to explore a complex product without having to process all of its complexity at once.</p>
+            <p>AI supports the entire process of developing and maintaining the specification. People contribute their ideas, make product decisions and review the results.</p>
+            <p>The same product model serves as a foundation for requirements engineering, architectural decisions, implementation and testing.</p>
+          </section>
+          <section class="items" oai-annotatable="Main use cases" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"overview/use-cases"}'>
+            <h2>Main use cases</h2>
+            <div class="item" oai-annotatable="Develop requirements together with AI" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"use-cases","useCase":"develop"}'>
+              <h3>Develop requirements together with AI</h3>
+              <p>As a requirements engineer, I want to describe my ideas, explore their implications and refine the product together with an AI agent. I want to concentrate on product decisions while the agent maintains the detailed specification and its relationships.</p>
+            </div>
+            <div class="item" oai-annotatable="Make architectural decisions" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"use-cases","useCase":"architecture"}'>
+              <h3>Make architectural decisions</h3>
+              <p>As an architect, I want to examine the capabilities, responsibilities and relationships within a product at an appropriate level of detail. I need to recognize common structures and dependencies before making fundamental architectural decisions.</p>
+            </div>
+            <div class="item" oai-annotatable="Become familiar with a product" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"use-cases","useCase":"learn"}'>
+              <h3>Become familiar with a product</h3>
+              <p>As a new team member, I want to start with the purpose of the application and its main capabilities. I want to follow individual branches of the product at my own pace, gradually building a mental model of how it works.</p>
+            </div>
+            <div class="item" oai-annotatable="Implement a feature" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"use-cases","useCase":"implement"}'>
+              <h3>Implement a feature</h3>
+              <p>As a software developer, I want to examine the actions, conditions, states and transitions relevant to the feature I am implementing. I need to see how individual paths relate to each other and what behavior is expected in each situation.</p>
+            </div>
+            <div class="item" oai-annotatable="Specify detailed product behavior" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"use-cases","useCase":"specify"}'>
+              <h3>Specify detailed product behavior</h3>
+              <p>As a requirements engineer, I want to systematically examine the possible outcomes of an action. I need to identify exceptional situations, missing decisions, recovery paths and dead ends before they become implementation problems.</p>
+            </div>
+          </section>
         </div>
       </article>
       <article id="feature">

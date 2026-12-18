@@ -8,7 +8,7 @@ bindings:
 sketches:
   overview:
     type: panel
-    name: Discussing a requirement in Codex
+    name: Sketch – Requirements Navigator within Codex
     target: overview/introduction
     children:
       - type: row
@@ -29,7 +29,7 @@ sketches:
               - {type: text, text: Open and switch projects}
               - {type: line}
               - {type: active, text: Where a project opens, target: switch/destination}
-      - {type: muted, text: "The reviewer asks what opens when they switch projects. The agent can see the selected requirement and show an agreed change in the same place."}
+      - {type: muted, text: "Discuss the product with your AI agent on the left while exploring its requirements on the right. Annotate individual elements to discuss or refine them directly."}
   feature:
     type: panel
     name: The project menu in context

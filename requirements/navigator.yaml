@@ -1,48 +1,65 @@
 title: Requirements Navigator
 description: |-
-  The Requirements Navigator is designed for use in Codex. You read the specification on the right and work with an AI agent in the chat on the left. To change a requirement, describe the change in chat or annotate the relevant part of a sketch.
+  The Requirements Navigator is an AI-assisted tool for defining, exploring and developing software products. Designed for use within Codex, it combines a visual representation of the product with an AI agent that maintains its requirements through conversation and annotations.
 
-  The problem
+  Discuss the product with your AI agent on the left while exploring its requirements on the right. Annotate individual elements to discuss or refine them directly.
 
-  Traditional requirements documents force readers to build a mental model of an application from text. As the application grows, understanding how features, actions and conditions relate becomes increasingly difficult.
+  Motivation
 
-  Humans and AI agents can read the same specification and still imagine different products. These misunderstandings often become apparent only after implementation.
+  Requirements engineering is expensive. Creating and maintaining a comprehensive description of a software product requires considerable effort throughout its development.
+
+  In practice, many requirements take their final shape during development, when domain experts and software developers work through the details together. Capturing these decisions in a consistent product model and keeping that model aligned with development has often been prohibitively expensive.
+
+  AI fundamentally changes the economics of this process. It can generate, organize and maintain large amounts of information at a fraction of the human effort previously required.
+
+  However, our ability to absorb and mentally organize that information remains limited. Even a carefully written specification becomes difficult to navigate as the product grows. Readers have to reconstruct the application in their minds, remember relationships between distant passages and imagine how individual decisions affect the product as a whole.
+
+  The more information AI produces, the more important this limitation becomes.
 
   Product vision
 
-  The Requirements Navigator makes software requirements accessible to humans and AI agents through a shared, navigable product model.
+  The Requirements Navigator acts like a magnifying glass for a software product.
 
-  It enables people to explore, understand and evolve a product before its implementation. AI agents maintain the underlying requirements and assist in defining detailed behavior.
+  You can examine a single detail while retaining a sense of where it belongs. You can stay at the level of the overall product, explore an individual feature or zoom in until you reach the conditions and state transitions governing a particular action.
 
-  The primary goals are to reduce misunderstandings, minimize the human effort required to manage requirements and improve the quality of subsequent architectural and implementation decisions.
+  A deliberately minimal visual representation and the connections between individual requirements make it possible to explore a complex product without having to process all of its complexity at once.
 
-  How this description is organized
+  AI supports the entire process of developing and maintaining the specification. People contribute their ideas, make product decisions and review the results.
 
-  Open the feature tree to follow one part of the product. Use cases describe who uses it and why. Principles explain the choices behind the product. Global requirements apply across features.
-
-  Working together in Codex
-
-  A new team member can follow one feature at a time. An architect can compare responsibilities across features. A developer can trace the outcomes of an action. A requirements engineer can discuss a specific passage with the agent, as in this example.
-
-  The reviewer asks what opens when they switch projects. The agent can see the selected requirement and show an agreed change in the same place.
+  The same product model serves as a foundation for requirements engineering, architectural decisions, implementation and testing.
 purpose: Help people agree on how a product should work before they build it.
 
 useCases:
   develop:
     role: Requirements engineer
-    goal: Follow the relationships between requirements and develop the product with an agent.
+    goal: |-
+      Develop requirements together with AI
+
+      As a requirements engineer, I want to describe my ideas, explore their implications and refine the product together with an AI agent. I want to concentrate on product decisions while the agent maintains the detailed specification and its relationships.
   architecture:
     role: Architect
-    goal: Identify capabilities, responsibilities and relationships at a level that supports architectural decisions without getting lost in implementation details.
+    goal: |-
+      Make architectural decisions
+
+      As an architect, I want to examine the capabilities, responsibilities and relationships within a product at an appropriate level of detail. I need to recognize common structures and dependencies before making fundamental architectural decisions.
   learn:
     role: New team member
-    goal: Start with the purpose of the product and follow one feature at a time without having to understand the entire application.
+    goal: |-
+      Become familiar with a product
+
+      As a new team member, I want to start with the purpose of the application and its main capabilities. I want to follow individual branches of the product at my own pace, gradually building a mental model of how it works.
   implement:
     role: Software developer
-    goal: Find the paths, conditions, states and transitions relevant to the feature being implemented.
+    goal: |-
+      Implement a feature
+
+      As a software developer, I want to examine the actions, conditions, states and transitions relevant to the feature I am implementing. I need to see how individual paths relate to each other and what behavior is expected in each situation.
   specify:
     role: Requirements engineer defining behavior
-    goal: Work through the outcomes of each action, including exceptions and situations where the user cannot continue.
+    goal: |-
+      Specify detailed product behavior
+
+      As a requirements engineer, I want to systematically examine the possible outcomes of an action. I need to identify exceptional situations, missing decisions, recovery paths and dead ends before they become implementation problems.
 
 features:
   projects:
@@ -144,7 +161,10 @@ features:
     requirements:
       introduction:
         title: Introduce the product before the sketch
-        description: The introduction explains what the reader will see in the sketch. A short caption connects the layout to the main tasks. The list of features belongs in the feature tree.
+        description: Place the overview sketch directly below the first paragraph. A short caption connects the layout to the main tasks. The list of features belongs in the feature tree.
+      use-cases:
+        title: Main use cases
+        description: On the Navigator’s start page, follow the introduction and sketch with Motivation and Product vision. Then show all five main use cases with their headings and full descriptions.
     actions:
       read:
         title: Open the overview
@@ -152,7 +172,7 @@ features:
       illustrated:
         action: read
         when: The product has an overview sketch.
-        then: Show the product description and purpose with the sketch and its explanation. Keep the main sections accessible above the content.
+        then: Show the sketch immediately below the first paragraph, followed by its caption and the rest of the overview. Keep the main sections accessible above the content.
       plain:
         action: read
         when: The product has no overview sketch.
