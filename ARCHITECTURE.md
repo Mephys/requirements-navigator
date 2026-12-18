@@ -41,15 +41,15 @@ Store sketch references and their mapping to feature or state IDs alongside the 
 
 ## Project boundaries
 
-The viewer, command line and product specifications have separate responsibilities.
+The Navigator keeps its own specification at the repository root. The fictional shop has a separate project root under examples/online-shop. Both use the same directory layout. The store resolves their files and supplies the workspace-relative path for annotations.
 
-| Responsibility | Proposed location |
+| Responsibility | Location relative to the project root |
 | --- | --- |
-| Product knowledge, examples and requirements | `requirements/<product>.yaml` |
+| Product requirements | `requirements/<product>.yaml` |
 | Optional sketches, annotation targets and display mappings | `presentation/<product>/` |
 | Read YAML, check references and derive the four views | `src/model/` |
 | Manage the reading position and revision-checked updates | `src/application/` |
-| Serve the viewer locally and provide a chat-independent agent interface | `src/server` and `src/cli` |
+| Serve the viewer locally and provide a chat-independent agent interface | `src/server.js` and `src/cli.js` |
 | Render descriptions, graphs and sketches and handle annotations | `src/web/` |
 
 Use a small local Node.js service and a browser viewer. The command line and viewer share the same model and selection logic. An agent can read context, focus a requirement and submit a revision-checked YAML change without depending on a particular chat. Store the last reading position separately from product files. The future requirements agent’s reasoning and delegation policies are outside this viewer.
