@@ -48,6 +48,8 @@ function inspectPart(part, model, depth = 0) {
 export function readPresentation(root, product, model) {
   const file = path.join(root, 'presentation', id(product), 'sketches.yaml')
   if (!fs.existsSync(file)) return { bindings: {}, sketches: {}, version: '' }
+  check(fs.lstatSync(file).isFile() && fs.realpathSync(file) === path.resolve(file),
+    'Expected sketches inside the project directory.')
   const source = fs.readFileSync(file, 'utf8')
   const data = parse(source, { maxAliasCount: 0 })
   only(data, ['bindings', 'sketches'], 'presentation')

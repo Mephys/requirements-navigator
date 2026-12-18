@@ -101,6 +101,43 @@ features:
         action: switch
         then: Show the selected product name and overview. Clear the previous selection and show only the new product’s content.
 
+  repositories:
+    parents: [projects]
+    title: Register local repositories
+    description: Ask the agent to add a local repository. Each product specification in its requirements folder appears separately in the existing project menu. The Navigator remembers the folder across sessions.
+    related: [discovery, persistence]
+    requirements:
+      local:
+        title: Local paths only
+        description: Register a directory on this computer. Remote URLs and network shares cannot be registered.
+      remember:
+        title: Remember repositories on this machine
+        description: Store the registered paths locally outside version control. The specifications and their sketches stay in their respective projects.
+      unavailable:
+        title: Remember unavailable repositories
+        description: If a repository becomes unavailable, retain its registration. Its products become available again when it returns. If the directory moves, the agent can remove the old path and register the new one.
+    actions:
+      add:
+        title: Add a local repository
+      remove:
+        title: Forget a repository
+    cases:
+      available:
+        action: add
+        when: The folder contains one or more valid specifications.
+        then: Show each product under its own title. Registering the same folder again leaves the list unchanged.
+      empty:
+        action: add
+        when: The folder has no specifications yet.
+        then: Remember the folder. The first specification created there appears in the menu.
+      invalid:
+        action: add
+        when: The path is remote or the local directory does not exist.
+        then: Explain the problem and leave the registrations unchanged.
+      forgotten:
+        action: remove
+        then: Remove the registration and its products from the menu. Leave all files in the repository intact.
+
   discovery:
     parents: [projects]
     title: Discover available projects
@@ -108,7 +145,7 @@ features:
     requirements:
       source:
         title: Where the Navigator looks
-        description: Each project keeps its .yaml file in its own requirements folder. The Navigator lists its own specification and the bundled projects under examples/. Its filename without the extension identifies the project. Use lowercase letters, digits and hyphens, starting with a letter or digit. The bundled projects need no separate registration. A duplicate identifier makes the selection ambiguous and fails validation.
+        description: Each project keeps its .yaml file in its own requirements folder. The filename without the extension identifies the project. The Navigator lists specifications from registered local repositories alongside its own specification and the projects under examples/. Use lowercase letters, digits and hyphens, starting with a letter or digit. The bundled projects need no separate registration. A duplicate identifier makes the selection ambiguous and fails validation.
       inclusion:
         title: What appears in the menu
         description: A valid product needs a title and a description or purpose. Features and sketches are optional. If a separate presentation is present, its references must resolve. Only projects that load successfully appear in the menu.

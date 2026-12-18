@@ -111,6 +111,7 @@ async function sync(initial = false) {
     }
     const dirty =
       product?.key !== info.key ||
+      product.file !== info.file ||
       product.revision !== info.revision ||
       product.presentation.version !== info.sketches
     if (!initial && !dirty && position?.stamp === next.stamp) return

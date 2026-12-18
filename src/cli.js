@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import fs from 'node:fs'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -71,11 +72,24 @@ try {
       if (key) select(key, ...args)
       await start()
       break
+    case 'help':
+    case '--help':
+    case '-h':
+      console.log(fs.readFileSync(new URL('agent-guide.md', import.meta.url), 'utf8').trimEnd())
+      break
+    case 'repositories':
+      print(db.repositories())
+      break
+    case 'add':
+    case 'remove':
+      check(args.length === 0, 'Quote paths that contain spaces.')
+      print({ [cmd]: db[cmd](key) })
+      break
     case 'list':
       print(db.list())
       break
     case 'create':
-      db.create(key, args[0], args.slice(1).join(' '))
+      db.create(key, args[0], args.slice(1).join(' '), process.cwd())
       select(key)
       print({ created: key })
       break
@@ -85,14 +99,14 @@ try {
     case 'context': {
       const ctx = db.current()
       check(ctx, 'No selection yet. Open a project first.')
-      const { model, revision } = db.get(ctx.project)
-      print({ revision, position: ctx, ...describe(model, ctx) })
+      const { model, revision, file } = db.get(ctx.project)
+      print({ revision, file, position: ctx, ...describe(model, ctx) })
       break
     }
     case 'show':
       {
-        const { revision, model } = db.get(key)
-        print({ revision, model })
+        const { revision, model, file } = db.get(key)
+        print({ revision, file, model })
       }
       break
     case 'validate': {
@@ -110,9 +124,7 @@ try {
       break
     }
     default:
-      console.log(
-        'node src/cli.js list | start | open [project] [case:id|feature:id] | create project "Title" "Description" | context | show project | focus project [feature:id] [state:id] [action:id] [case:id] [requirement:id] [view:name] | validate | apply project revision draft.yaml',
-      )
+      throw Error('Unknown command. Run requirements-navigator help.')
   }
 } catch (e) {
   console.error(e.message)

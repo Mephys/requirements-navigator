@@ -41,7 +41,7 @@ Store sketch references and their mapping to feature or state IDs alongside the 
 
 ## Project boundaries
 
-The Navigator keeps its own specification at the repository root. The fictional shop has a separate project root under examples/online-shop. Both use the same directory layout. The store resolves their files and supplies the workspace-relative path for annotations.
+The Navigator keeps its own specification at the repository root. The fictional shop has a separate project root under examples/online-shop. Registered local repositories use the same directory layout. The Navigator stores their paths in the ignored .local/repositories.yaml file. The store resolves the source path for each annotation and checks identifiers across all available repositories.
 
 | Responsibility | Location relative to the project root |
 | --- | --- |
