@@ -254,10 +254,14 @@
         </div>
       </article>
       <article id="behavior">
+        <aside class="example">
+          <strong>Fictional example · Online shop</strong>
+          <p>Most actions in the Navigator change what you are reading. A shop order has more distinct states. Here, the same cancellation request leads to five different outcomes.</p>
+        </aside>
         <header>
           <div class="top">
             <div class="title">
-              <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Requirements Navigator<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-down"/></svg>
+              <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Online shop<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-down"/></svg>
             </div>
             <div class="group comment">
               <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-comment"/></svg><span>Comment</span>
@@ -267,90 +271,63 @@
             <span class="">Overview</span><span class="on">Features</span><span class="">Use cases</span><span class="">Principles</span>
           </div>
           <div class="path" oai-annotatable="Reading position" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"tree/access"}'>
-            <span class="group"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Feature tree</span>Examine product behavior<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>Keep views in sync
+            <span class="group"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Feature tree</span>Cancel an order
           </div>
           <div class="tabs" oai-annotatable="Available views" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"views/availability"}'>
             <span class="">Description</span><span class="">Actions</span><span class="on">Decisions</span><span class="">States</span>
           </div>
         </header>
         <div class="page">
-          <h1>Keep views in sync</h1>
+          <h1 oai-annotatable="Cancel an order" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation"}'>Can I still cancel my order?</h1>
           <div class="layout">
-            <figure class="sheet compact" oai-annotatable="Navigator layout" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"views/context"}'>
+            <figure class="sheet compact" oai-annotatable="Order details" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","state":"shipped"}'>
               <div class="canvas">
-                <div class="mini">
-                  <div class="mini-body">
-                    <div oai-annotatable="Feature tree" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"tree"}'>
-                      <strong>Feature tree</strong><i class="line"></i><i class="line"></i>
-                    </div>
-                    <div oai-annotatable="Linked views" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"views/linked"}'>
-                      <strong>Keep views in sync</strong>
-                      <div class="scene spot">
-                        Actions · Decisions · States
-                      </div>
-                    </div>
+                <div class="mini shop-order">
+                  <div>
+                    <strong>Order #1042 · Desk lamp</strong>
+                    <span>Shipped</span>
                   </div>
+                  <span class="node pathway" oai-annotatable="Request cancellation" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel"}'>Request cancellation</span>
                 </div>
               </div>
             </figure>
             <div>
-              <div class="zoom" oai-annotatable="Shared zoom" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"views/zoom"}'>
-                <span class="group"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-out"/></svg>All actions</span><span class="group">Inspect a state<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-zoom"/></svg></span>
-              </div>
-              <div class="trace" oai-annotatable="Linked views" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"views/linked"}'>
-                <section oai-annotatable="Action tree" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"actions/selection"}'>
-                  <h3 class="group">
-                    <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-action"/></svg>Actions
-                  </h3>
-                  <div class="node pathway">
-                    Inspect a state
-                  </div>
-                  <div class="node">
-                    Switch views
-                  </div>
-                  <div class="node">
-                    Open another feature
-                  </div>
+              <div class="shop-cases" oai-annotatable="Linked views" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"views/linked"}'>
+                <section oai-annotatable="Actions" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel"}'>
+                  <h3 class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-action"/></svg>Actions</h3>
+                  <div class="node pathway">Request cancellation</div>
                 </section>
-                <section oai-annotatable="Decision tree" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"decisions/group"}'>
-                  <h3 class="group">
-                    <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-decision"/></svg>Decisions
-                  </h3>
-                  <div class="node pathway">
-                    No state selected yet
+                <section>
+                  <div class="shop-row headings">
+                    <h3 class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-decision"/></svg>Decisions</h3>
+                    <h3 class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-states"/></svg>States</h3>
                   </div>
-                  <svg aria-hidden="true" class="stem" viewBox="0 0 24 24"><use href="#i-tip"/></svg>
-                  <div class="node pathway">
-                    Show the chosen state
+                  <div class="shop-row" oai-annotatable="Awaiting payment" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"unpaid"}'>
+                    <div>Awaiting payment</div>
+                    <div><span aria-hidden="true">→</span> Cancelled<small>No refund needed</small></div>
                   </div>
-                  <div class="node">
-                    Another state selected
+                  <div class="shop-row" oai-annotatable="Paid" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"paid"}'>
+                    <div>Paid</div>
+                    <div><span aria-hidden="true">→</span> Cancelled<small>Refund started</small></div>
                   </div>
-                </section>
-                <section oai-annotatable="State graph" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"states/explicit"}'>
-                  <h3 class="group">
-                    <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-states"/></svg>States
-                  </h3>
-                  <div class="node pathway">
-                    Feature in focus
+                  <div class="shop-row" oai-annotatable="Preparing shipment" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"preparing"}'>
+                    <div>Preparing shipment</div>
+                    <div><span aria-hidden="true">→</span> Cancelled<small>Shipment stopped</small></div>
                   </div>
-                  <svg aria-hidden="true" class="stem" viewBox="0 0 24 24"><use href="#i-tip"/></svg>
-                  <div class="node pathway">
-                    State in focus
+                  <div class="shop-row selected" oai-annotatable="Shipped" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"shipped"}'>
+                    <div>Shipped</div>
+                    <div><span aria-hidden="true">↺</span> Shipped<small>Return offered</small></div>
                   </div>
-                  <div class="node">
-                    ↺ State in focus
+                  <div class="shop-row" oai-annotatable="Cancelled" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"repeat"}'>
+                    <div>Cancelled</div>
+                    <div><span aria-hidden="true">↺</span> Cancelled<small>Confirmation shown</small></div>
                   </div>
                 </section>
               </div>
-              <section class="outcome" oai-annotatable="Selected case" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"views/context"}'>
-                <div class="eyebrow">
-                  Reading position
-                </div>
-                <h2>Inspect a state</h2>
-                <p>
-                  When no state is selected yet, show the chosen state, its available actions and any matching sketch.
-                </p>
+              <section class="outcome" oai-annotatable="After collection" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"shipped"}'>
+                <div class="eyebrow">Shipped → Shipped</div>
+                <h2>The carrier already has the parcel</h2>
+                <p>The shop declines the cancellation and offers a return. The order stays shipped, so the state graph shows a loop.</p>
               </section>
             </div>
           </div>

@@ -1,0 +1,65 @@
+bindings:
+  cancellation: order
+  cancellation/unpaid: order
+  cancellation/paid: order
+  cancellation/preparing: order
+  cancellation/shipped: shipped
+  cancellation/cancelled: cancelled
+sketches:
+  order:
+    type: panel
+    name: Fictional shop · Order details
+    target: cancellation
+    children:
+      - {type: bar, text: "Fictional shop   /   Order #1042"}
+      - type: row
+        children:
+          - type: column
+            children:
+              - {type: muted, text: Item}
+              - {type: title, text: Desk lamp}
+              - {type: text, text: "Quantity 1"}
+          - type: column
+            name: Order details
+            target: cancellation/cutoff
+            children:
+              - {type: muted, text: Order details}
+              - {type: active, text: Request cancellation}
+  shipped:
+    type: panel
+    name: Fictional shop · Shipped
+    target: cancellation
+    children:
+      - {type: bar, text: "Fictional shop   /   Order #1042"}
+      - type: row
+        children:
+          - type: column
+            children:
+              - {type: muted, text: Item}
+              - {type: title, text: Desk lamp}
+              - {type: text, text: "Quantity 1"}
+          - type: column
+            name: Shipped
+            target: cancellation/cutoff
+            children:
+              - {type: muted, text: Shipped}
+              - {type: active, text: Request cancellation}
+  cancelled:
+    type: panel
+    name: Fictional shop · Cancelled
+    target: cancellation
+    children:
+      - {type: bar, text: "Fictional shop   /   Order #1042"}
+      - type: row
+        children:
+          - type: column
+            children:
+              - {type: muted, text: Item}
+              - {type: title, text: Desk lamp}
+              - {type: text, text: "Quantity 1"}
+          - type: column
+            name: Cancelled
+            target: cancellation/repeat
+            children:
+              - {type: muted, text: Cancelled}
+              - {type: active, text: Cancellation confirmed}

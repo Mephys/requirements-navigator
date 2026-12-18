@@ -1,0 +1,73 @@
+title: Fictional example · Online shop
+description: |-
+  This shop is fictional. Most interactions in the Requirements Navigator change what you are reading. An order can change in more ways, so we use this example to show how one action can lead to different outcomes.
+
+  Imagine you ordered a desk lamp and now want to cancel. If you have already paid, the shop may need to start a refund. If the carrier has collected the parcel, the shop can only offer a return. What happens if you ask twice?
+
+  Open “Cancel an order” and choose Decisions to compare all five cases. In States, follow the arrows to see which requests change the order and which leave it as it is.
+purpose: Compare the outcomes of a cancellation request at five stages of an order.
+useCases:
+  cancel:
+    role: Customer
+    goal: Find out whether I can still cancel my order, what happens to my payment and what I can do if the parcel has shipped.
+features:
+  cancellation:
+    title: Cancel an order
+    description: |-
+      In this fictional shop, a customer asks to cancel an order. The shop checks the order status at the time of the request. The key question is whether the carrier already has the parcel.
+    requirements:
+      cutoff:
+        title: When can the shop stop an order?
+        description: The shop can still stop a parcel while it is being prepared. Once the carrier has collected it, the order stays shipped and the customer sees the option to return it.
+      payment:
+        title: What happens to a payment?
+        description: Cancelling an unpaid order requires no refund. For a paid order, the shop confirms that it has started a refund. The money may reach the customer later.
+      repeat:
+        title: What happens if the customer asks twice?
+        description: The shop shows the existing cancellation confirmation. A repeat request leaves the order cancelled and starts no second refund.
+    states:
+      unpaid:
+        title: Awaiting payment
+        description: The shop has received the order. The customer has yet to pay.
+      paid:
+        title: Paid
+        description: The shop has received payment. The warehouse has yet to start packing the parcel.
+      preparing:
+        title: Preparing shipment
+        description: The warehouse is preparing the parcel and can still stop it before collection.
+      shipped:
+        title: Shipped
+        description: The carrier has collected the parcel. The shop can offer a return.
+      cancelled:
+        title: Cancelled
+        description: The shop has confirmed the cancellation. A customer can see that confirmation again.
+    actions:
+      cancel:
+        title: Request cancellation
+        description: The customer asks the shop to cancel the order. Compare the responses below for the same request at different stages.
+    cases:
+      unpaid:
+        action: cancel
+        when: The order is awaiting payment.
+        then: Cancel the order and confirm that no refund is needed.
+        state: { subject: Order status, from: unpaid, to: cancelled }
+      paid:
+        action: cancel
+        when: The customer has paid and packing has yet to begin.
+        then: Cancel the order and confirm that the refund has started.
+        state: { subject: Order status, from: paid, to: cancelled }
+      preparing:
+        action: cancel
+        when: The warehouse is preparing the parcel and can still stop it.
+        then: Stop the shipment and confirm the cancellation. Start a refund if the customer has paid.
+        state: { subject: Order status, from: preparing, to: cancelled }
+      shipped:
+        action: cancel
+        when: The carrier has already collected the parcel.
+        then: Explain why cancellation is no longer possible and offer a return. The order stays shipped.
+        state: { subject: Order status, from: shipped, to: shipped }
+      repeat:
+        action: cancel
+        when: The order has already been cancelled.
+        then: Show the existing cancellation confirmation without starting another refund.
+        state: { subject: Order status, from: cancelled, to: cancelled }

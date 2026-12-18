@@ -142,3 +142,32 @@ p + p { margin-top: 9px }
   .review { display: none }
   article { display: block !important; break-after: page }
 }
+
+.example {
+  padding: 12px var(--pad);
+  color: #ffda93;
+  background: #302b22;
+  border-bottom: 1px solid #665536;
+}
+.example strong { font-size: 13px; letter-spacing: 1px; text-transform: uppercase }
+.example p { margin-top: 3px; font-size: 14px; color: #f0e2c7; max-width: 90ch }
+.shop-order { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.shop-order strong { margin-bottom: 0 }
+.shop-cases { display: grid; grid-template-columns: 29% 1fr; margin-bottom: 18px; border-block: 1px solid var(--line) }
+.shop-cases section:first-child { padding-right: 12px; border-right: 1px solid var(--line) }
+.shop-cases h3 { font-size: 14px; padding-block: 9px; gap: 5px }
+.shop-cases .node { margin-top: 4px }
+.shop-row { display: grid; grid-template-columns: 47% 53%; align-items: center; font-size: 13px }
+.shop-row > * { padding-inline: 10px }
+.shop-row > div { padding-block: 6px }
+.shop-row + .shop-row { border-top: 1px solid var(--line) }
+.shop-row small { display: block; color: var(--mute); font-size: 12px; padding-left: 18px }
+.shop-row span { display: inline-block; width: 14px }
+.shop-row.selected { background: var(--wash); color: var(--accent); font-weight: 600; box-shadow: inset 3px 0 var(--accent) }
+.shop-row.selected small { color: var(--accent) }
+@media (max-width: 540px) {
+  .shop-cases { display: block }
+  .shop-cases section:first-child { padding: 0; border-right: none }
+  .shop-cases .node { margin: 0 }
+  .shop-row > * { padding-inline: 6px }
+}
