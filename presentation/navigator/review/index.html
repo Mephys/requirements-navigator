@@ -239,22 +239,22 @@
           </div>
         </header>
         <div class="page">
-          <h1 oai-annotatable="Cancel an order" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation"}'>Can I still cancel my order?</h1>
+          <h1 oai-annotatable="Cancel an order" oai-annotation-metadata='{"project":"shop","file":"examples/online-shop/requirements/shop.yaml","feature":"cancellation"}'>Can I still cancel my order?</h1>
           <div class="layout">
-            <figure class="sheet compact" oai-annotatable="Order details" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","state":"shipped"}'>
+            <figure class="sheet compact" oai-annotatable="Order details" oai-annotation-metadata='{"project":"shop","file":"examples/online-shop/requirements/shop.yaml","feature":"cancellation","state":"shipped"}'>
               <div class="canvas">
                 <div class="mini shop-order">
                   <div>
                     <strong>Order #1042 · Desk lamp</strong>
                     <span>Shipped</span>
                   </div>
-                  <span class="node pathway" oai-annotatable="Request cancellation" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel"}'>Request cancellation</span>
+                  <span class="node pathway" oai-annotatable="Request cancellation" oai-annotation-metadata='{"project":"shop","file":"examples/online-shop/requirements/shop.yaml","feature":"cancellation","action":"cancel"}'>Request cancellation</span>
                 </div>
               </div>
             </figure>
             <div>
               <div class="shop-cases" oai-annotatable="Linked views" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"views/linked"}'>
-                <section oai-annotatable="Actions" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel"}'>
+                <section oai-annotatable="Actions" oai-annotation-metadata='{"project":"shop","file":"examples/online-shop/requirements/shop.yaml","feature":"cancellation","action":"cancel"}'>
                   <h3 class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-action"/></svg>Actions</h3>
                   <div class="node pathway">Request cancellation</div>
                 </section>
@@ -263,29 +263,29 @@
                     <h3 class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-decision"/></svg>Decisions</h3>
                     <h3 class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-states"/></svg>States</h3>
                   </div>
-                  <div class="shop-row" oai-annotatable="Awaiting payment" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"unpaid"}'>
+                  <div class="shop-row" oai-annotatable="Awaiting payment" oai-annotation-metadata='{"project":"shop","file":"examples/online-shop/requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"unpaid"}'>
                     <div>Awaiting payment</div>
                     <div><span aria-hidden="true">→</span> Cancelled<small>No refund needed</small></div>
                   </div>
-                  <div class="shop-row" oai-annotatable="Paid" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"paid"}'>
+                  <div class="shop-row" oai-annotatable="Paid" oai-annotation-metadata='{"project":"shop","file":"examples/online-shop/requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"paid"}'>
                     <div>Paid</div>
                     <div><span aria-hidden="true">→</span> Cancelled<small>Refund started</small></div>
                   </div>
-                  <div class="shop-row" oai-annotatable="Preparing shipment" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"preparing"}'>
+                  <div class="shop-row" oai-annotatable="Preparing shipment" oai-annotation-metadata='{"project":"shop","file":"examples/online-shop/requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"preparing"}'>
                     <div>Preparing shipment</div>
                     <div><span aria-hidden="true">→</span> Cancelled<small>Shipment stopped</small></div>
                   </div>
-                  <div class="shop-row selected" oai-annotatable="Shipped" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"shipped"}'>
+                  <div class="shop-row selected" oai-annotatable="Shipped" oai-annotation-metadata='{"project":"shop","file":"examples/online-shop/requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"shipped"}'>
                     <div>Shipped</div>
                     <div><span aria-hidden="true">↺</span> Shipped<small>Return offered</small></div>
                   </div>
-                  <div class="shop-row" oai-annotatable="Cancelled" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"repeat"}'>
+                  <div class="shop-row" oai-annotatable="Cancelled" oai-annotation-metadata='{"project":"shop","file":"examples/online-shop/requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"repeat"}'>
                     <div>Cancelled</div>
                     <div><span aria-hidden="true">↺</span> Cancelled<small>Confirmation shown</small></div>
                   </div>
                 </section>
               </div>
-              <section class="outcome" oai-annotatable="After collection" oai-annotation-metadata='{"project":"shop","file":"requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"shipped"}'>
+              <section class="outcome" oai-annotatable="After collection" oai-annotation-metadata='{"project":"shop","file":"examples/online-shop/requirements/shop.yaml","feature":"cancellation","action":"cancel","case":"shipped"}'>
                 <div class="eyebrow">Shipped → Shipped</div>
                 <h2>The carrier already has the parcel</h2>
                 <p>The shop declines the cancellation and offers a return. The order stays shipped, so the state graph shows a loop.</p>

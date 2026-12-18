@@ -352,3 +352,35 @@ test('older links recover the current parent path, explicit paths to shared feat
   assert.deepEqual(resolvePosition(model, alternate).trail, ['behavior', 'reading'])
   assert.throws(() => resolvePosition(model, { ...old, requirement: 'unrelated' }))
 })
+
+test('the bundled shop has its own requirements, sketches and annotation paths', () => {
+  const shop = db.get('shop')
+  assert.equal(shop.file, 'examples/online-shop/requirements/shop.yaml')
+  assert.equal(navigator.file, 'requirements/navigator.yaml')
+  assert.equal(db.list().filter((entry) => entry.key === 'shop').length, 1)
+  const p = { project: 'shop', view: 'features', trail: ['cancellation'], state: 'shipped' }
+  const html = render(shop, p, sketchFor(p, shop.presentation))
+  assert.match(html, /<figure/)
+  const tags = [...html.matchAll(/oai-annotation-metadata="([^"]+)"/g)]
+  assert.ok(tags.length >= 3)
+  for (const [, metadata] of tags) assert.ok(metadata.includes(shop.file))
+})
+
+test('example edits stay with their project and conflicting identifiers are rejected', (t) => {
+  const dir = workspace(t)
+  const folder = path.join(dir, 'examples', 'demo', 'requirements')
+  fs.mkdirSync(folder, { recursive: true })
+  const file = path.join(folder, 'demo.yaml')
+  fs.writeFileSync(file, 'title: Demo\npurpose: Read.\n')
+  const workspaceStore = store(dir)
+  const demo = workspaceStore.get('demo')
+  assert.throws(() => workspaceStore.create('demo', 'Demo', 'Duplicate.'), /in use/)
+  const text = 'title: Demo\npurpose: Review.\n'
+  workspaceStore.update('demo', demo.revision, text)
+  assert.equal(fs.readFileSync(file, 'utf8'), text)
+  const duplicate = path.join(dir, 'requirements', 'demo.yaml')
+  assert.equal(fs.existsSync(duplicate), false)
+  fs.writeFileSync(duplicate, text)
+  assert.throws(() => workspaceStore.get('demo'), /Duplicate project/)
+  assert.match(workspaceStore.list()[0].error, /Duplicate project/)
+})

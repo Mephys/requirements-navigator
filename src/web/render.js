@@ -46,28 +46,28 @@ const nested = (items) =>
   items.length ? `<ul class="tree">${items.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''
 const muted = (title) => `<div class="eyebrow">${esc(title)}</div>`
 const empty = (message) => `<p class="empty">${esc(message)}</p>`
-function annotation(p, title, extra = {}) {
+function annotation(p, title, file, extra = {}) {
   const metadata = {
     ...p,
     workspace: 'requirements-navigator',
-    file: 'requirements/' + p.project + '.yaml',
+    file,
     ...extra,
   }
   delete metadata.stamp
   return ` oai-annotatable="${esc(title)}" oai-annotation-metadata="${esc(JSON.stringify(metadata))}"`
 }
-function sketchPart(part, p) {
+function sketchPart(part, p, file) {
   const tagged =
     part.name || part.target
-      ? annotation(p, part.name || part.text || part.target, { target: part.target, element: part.name })
+      ? annotation(p, part.name || part.text || part.target, file, { target: part.target, element: part.name })
       : ''
-  return `<div class="s-${part.type}"${tagged}>${esc(part.text)}${(part.children || []).map((child) => sketchPart(child, p)).join('')}</div>`
+  return `<div class="s-${part.type}"${tagged}>${esc(part.text)}${(part.children || []).map((child) => sketchPart(child, p, file)).join('')}</div>`
 }
-function sketch(p, name, part) {
-  return `<figure id="wireframe"${annotation(p, part.name || 'Wireframe', { sketch: name })}>
+function sketch(p, name, part, file) {
+  return `<figure id="wireframe"${annotation(p, part.name || 'Wireframe', file, { sketch: name })}>
     <figcaption>${icon('sketch')} Wireframe
     <button class="note" data-comment="wireframe" aria-label="Comment on wireframe" title="Comment on wireframe">${icon('note')}</button></figcaption>
-    <div class="canvas">${sketchPart(part, p)}</div></figure>`
+    <div class="canvas">${sketchPart(part, p, file)}</div></figure>`
 }
 
 const sectionFor = (p) => p.section || (p.useCase ? 'useCases' : p.principle ? 'principles' : undefined)
@@ -122,7 +122,7 @@ function outline(m, p, expanded) {
     (refs ? `<div class="references">${refs}</div>` : '')
   )
 }
-function readingList(m, title, items, kind, p) {
+function readingList(m, title, items, kind, p, file) {
   if (!items.length) return ''
   return (
     `<section class="reading-list">${title ? `<h2>${esc(title)}</h2>` : ''}` +
@@ -130,22 +130,22 @@ function readingList(m, title, items, kind, p) {
       .map(([key, item]) => {
         const name = item.title || item.role
         const target = move(m, p, kind, key)
-        const info = annotation(target, name, { kind })
+        const info = annotation(target, name, file, { kind })
         return `<article${info}><h3>${button(kind, key, esc(name), 'passage')}</h3>${paragraphs(item.description || item.goal)}</article>`
       })
       .join('') +
     '</section>'
   )
 }
-function overview(m, p) {
+function overview(m, p, file) {
   const refs = sectionLinks(m, p)
   return (
     (m.purpose && m.description ? `<aside>${muted('Purpose')}${paragraphs(m.purpose)}</aside>` : '') +
     (refs ? `<nav class="quick" aria-label="Reference">${refs}</nav>` : '') +
-    readingList(m, 'Main features', children(m), 'feature', p)
+    readingList(m, 'Main features', children(m), 'feature', p, file)
   )
 }
-function featureText(m, p, f) {
+function featureText(m, p, f, file) {
   const related = (f.related || []).map((k) => button('related', k, esc(m.features[k].title), 'passage'))
   const designs = entries(f.designs).map(
     ([, d]) =>
@@ -153,8 +153,8 @@ function featureText(m, p, f) {
   )
   const parts = children(m, p.trail.at(-1))
   return (
-    readingList(m, 'Subfeatures', parts, 'feature', p) +
-    readingList(m, 'Requirements', entries(f.requirements), 'requirement', p) +
+    readingList(m, 'Subfeatures', parts, 'feature', p, file) +
+    readingList(m, 'Requirements', entries(f.requirements), 'requirement', p, file) +
     (related.length
       ? `<section class="resources"><h2>Related features</h2>${related.join('')}</section>`
       : '') +
@@ -229,11 +229,11 @@ function paths(f, p) {
   )
 }
 
-function panel(m, p, f) {
+function panel(m, p, f, file) {
   const allowed = viewsFor(m, p)
   const titles = { features: 'Details', states: 'States', actions: 'Actions', decisions: 'Decisions' }
   const labels = { states: 'State graph', actions: 'Action tree', decisions: 'Decision tree' }
-  const content = featureText(m, p, f)
+  const content = featureText(m, p, f, file)
   if (allowed.length === 1) return content
   const tabs = allowed.map((v) =>
     button('view', v, icon(v === 'features' ? 'requirement' : v) + titles[v], 'tab', v === p.view),
@@ -259,7 +259,7 @@ function route(m, p, f) {
   if (p.state) parts.push(button('state', p.state, esc(f.states[p.state].title), 'crumb'))
   return `<nav class="crumbs" aria-label="Reading position">${parts.join('<span class="slash">/</span>')}</nav>`
 }
-function description(m, p, f) {
+function description(m, p, f, file) {
   const d = describe(m, p)
   const c = d.outcome
   const via = f?.actions?.[p.action]?.via
@@ -280,26 +280,26 @@ function description(m, p, f) {
           )
           .join('')
       : ''
-  return `<section id="description"${annotation(p, d.title, { kind: d.kind })}>
+  return `<section id="description"${annotation(p, d.title, file, { kind: d.kind })}>
     <h1>${esc(d.title)}</h1>${c?.when ? `<p class="condition">${esc(c.when)}</p>` : ''}
     ${paragraphs(d.description)}${path}
     ${via?.length ? `<p>${esc(via.join(' · '))}</p>` : ''}${outcomeLinks}</section>`
 }
 
 function render(product, p, mode) {
-  const { model: m, presentation } = product
+  const { model: m, presentation, file = 'requirements/' + p.project + '.yaml' } = product
   const f = m.features?.[p.trail.at(-1)]
-  const intro = route(m, p, f) + description(m, p, f)
+  const intro = route(m, p, f) + description(m, p, f, file)
   if (p.section)
     return (
       intro +
-      readingList(m, '', entries(m[p.section]), p.section === 'principles' ? 'principle' : 'useCase', p)
+      readingList(m, '', entries(m[p.section]), p.section === 'principles' ? 'principle' : 'useCase', p, file)
     )
   if (p.principle || p.useCase || p.requirement) return intro
-  if (!f) return intro + overview(m, p)
-  const visual = mode.name ? sketch(p, mode.name, presentation.sketches[mode.name]) : ''
+  if (!f) return intro + overview(m, p, file)
+  const visual = mode.name ? sketch(p, mode.name, presentation.sketches[mode.name], file) : ''
   const hint = mode.hint ? `<p class="hint">${icon('sketch')}${esc(mode.hint)}</p>` : ''
-  const details = panel(m, p, f)
+  const details = panel(m, p, f, file)
   if (!visual && !details) return intro + hint
   return (
     intro +

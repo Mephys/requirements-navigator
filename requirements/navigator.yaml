@@ -78,7 +78,7 @@ features:
       new:
         action: create
         when: The project identifier is available.
-        then: Save the new product, make it available in the project menu and open its overview.
+        then: Save the specification in the project’s own requirements folder, make it available in the project menu and open its overview.
       existing:
         action: create
         when: Another project already uses this identifier.
@@ -104,11 +104,11 @@ features:
   discovery:
     parents: [projects]
     title: Discover available projects
-    description: The project menu lists products by the titles in their requirements files. For example, requirements/shop.yaml appears as “Fictional example · Online shop”.
+    description: The project menu lists products by the titles in their requirements files. For example, examples/online-shop/requirements/shop.yaml appears as “Fictional example · Online shop”.
     requirements:
       source:
         title: Where the Navigator looks
-        description: Each project has a .yaml file directly in the requirements folder. Its filename without the extension identifies the project. Use lowercase letters, digits and hyphens, starting with a letter or digit. Projects need no separate registration.
+        description: Each project keeps its .yaml file in its own requirements folder. The Navigator lists its own specification and the bundled projects under examples/. Its filename without the extension identifies the project. Use lowercase letters, digits and hyphens, starting with a letter or digit. The bundled projects need no separate registration. A duplicate identifier makes the selection ambiguous and fails validation.
       inclusion:
         title: What appears in the menu
         description: A valid product needs a title and a description or purpose. Features and sketches are optional. If a separate presentation is present, its references must resolve. Only projects that load successfully appear in the menu.
@@ -564,6 +564,9 @@ features:
     title: Persistence
     description: Each product has a requirements file that people and agents can read independently of the Navigator. You can reopen the same specification in another session.
     requirements:
+      ownership:
+        title: Keep requirements with the product
+        description: Each project keeps its requirements and any sketches in its own repository. Opening a project in the Navigator must leave its files in place. Changes to its requirements belong to the same version history as the product.
       format:
         title: Store product requirements
         description: Store each product’s requirements in a human-readable YAML file.

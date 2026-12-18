@@ -20,7 +20,21 @@ export function store(root) {
   const data = path.join(root, 'requirements'),
     local = path.join(root, '.local')
   for (const dir of [data, local]) fs.mkdirSync(dir, { recursive: true })
-  const file = (key) => path.join(data, id(key) + '.yaml')
+  const examples = path.join(root, 'examples')
+  function projectRoots() {
+    if (!fs.existsSync(examples)) return [root]
+    const folders = fs.readdirSync(examples, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => path.join(examples, entry.name))
+    return [root, ...folders]
+  }
+  function locate(key) {
+    const name = id(key) + '.yaml'
+    const matches = projectRoots().filter((dir) => fs.existsSync(path.join(dir, 'requirements', name)))
+    check(matches.length <= 1, 'Duplicate project identifier ' + key, 409)
+    const dir = matches[0] || root
+    return { dir, file: path.join(dir, 'requirements', name) }
+  }
   const lock = path.join(local, 'write.lock')
   function transaction(fn) {
     let fd
@@ -39,7 +53,7 @@ export function store(root) {
   }
   const cache = new Map()
   function get(key) {
-    const f = file(key)
+    const { dir, file: f } = locate(key)
     check(fs.existsSync(f), 'Unknown project ' + key, 404)
     check(fs.lstatSync(f).isFile(), 'Expected a regular YAML file.')
     const source = fs.readFileSync(f, 'utf8'),
@@ -47,11 +61,21 @@ export function store(root) {
     if (cache.get(key)?.revision !== revision)
       cache.set(key, { key, revision, model: readModel(source) })
     const product = cache.get(key)
-    return { ...product, presentation: readPresentation(root, key, product.model) }
+    return {
+      ...product,
+      file: path.relative(root, f).split(path.sep).join('/'),
+      presentation: readPresentation(dir, key, product.model),
+    }
   }
   function list() {
-    return fs
-      .readdirSync(data)
+    const names = new Set()
+    for (const dir of projectRoots()) {
+      const folder = path.join(dir, 'requirements')
+      if (fs.existsSync(folder)) {
+        for (const name of fs.readdirSync(folder)) names.add(name)
+      }
+    }
+    return [...names]
       .filter((f) => f.endsWith('.yaml'))
       .sort()
       .map((f) => {
@@ -72,7 +96,7 @@ export function store(root) {
   }
   function create(key, title, description) {
     return transaction(() => {
-      const f = file(key)
+      const { file: f } = locate(key)
       check(!fs.existsSync(f), 'This project identifier is in use.', 409)
       fs.writeFileSync(f, blank(title, description), { flag: 'wx' })
       return get(key)
@@ -80,13 +104,13 @@ export function store(root) {
   }
   function update(key, revision, next) {
     return transaction(() => {
-      const f = file(key)
+      const { dir, file: f } = locate(key)
       get(key)
       const before = fs.readFileSync(f, 'utf8')
       const msg = 'The requirements have changed. Read the latest version and merge the draft.'
       check(hash(before) === revision, msg, 409)
       check(typeof next === 'string', 'Expected YAML text.')
-      readPresentation(root, key, readModel(next))
+      readPresentation(dir, key, readModel(next))
       const backups = path.join(local, 'backups', key)
       fs.mkdirSync(backups, { recursive: true })
       fs.writeFileSync(path.join(backups, randomUUID() + '-' + revision.slice(0, 8) + '.yaml'), before)
