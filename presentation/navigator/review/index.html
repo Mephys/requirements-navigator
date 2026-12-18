@@ -38,19 +38,20 @@
       <article id="overview">
         <header>
           <div class="top">
-            <div class="title">
-              <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Requirements Navigator<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-down"/></svg>
+            <div class="title" oai-annotatable="Project menu" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"switch"}'>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Requirements Navigator<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-down"/></svg>
             </div>
             <div class="group comment">
               <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-comment"/></svg><span>Comment</span>
             </div>
           </div>
           <div class="menu" oai-annotatable="Main navigation" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/navigation"}'>
-            <span class="on">Overview</span><span class="">Features</span><span class="">Use cases</span><span class="">Principles</span>
+            <span class="on">Overview</span><span class="">Features</span><span class="">Use cases</span><span>Principles</span><span>Global requirements</span>
           </div>
         </header>
         <div class="page">
           <h1>Requirements Navigator</h1>
+          <p class="summary" oai-annotatable="Working with AI" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"agents"}'>The Requirements Navigator is designed for use in Codex. You read the specification on the right and work with an AI agent in the chat on the left. To change a requirement, describe the change in chat or annotate the relevant part of a sketch.</p>
           <div class="layout">
             <div class="stack">
               <section oai-annotatable="The problem" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/overview"}'>
@@ -74,73 +75,40 @@
                   The primary goals are to reduce misunderstandings, minimize the human effort required to manage requirements and improve the quality of subsequent architectural and implementation decisions.
                 </p>
               </section>
+              <section oai-annotatable="How this description is organized" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/navigation"}'>
+                <h2>How this description is organized</h2>
+                <p>Open the feature tree to follow one part of the product. Use cases describe who uses it and why. Principles explain the choices behind the product. Global requirements apply across features.</p>
+              </section>
             </div>
             <div class="stack">
-              <figure class="sheet" oai-annotatable="Navigator layout" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/overview"}'>
+              <section oai-annotatable="Working together in Codex" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"overview/introduction"}'>
+                <h2>Working together in Codex</h2>
+                <p>A new team member can follow one feature at a time. An architect can compare responsibilities across features. A developer can trace the outcomes of an action. A requirements engineer can discuss a specific passage with the agent, as in this example.</p>
+              </section>
+              <figure class="sheet" oai-annotatable="Discussing a requirement in Codex" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"overview"}'>
                 <div class="caption">
-                  <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-layout"/></svg>Navigator layout<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-comment"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layout"/></svg>Discussing a requirement in Codex<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-comment"/></svg>
                 </div>
                 <div class="canvas">
-                  <div class="mini">
-                    <div class="group">
-                      <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Requirements Navigator
+                  <div class="mini mini-body conversation">
+                    <div oai-annotatable="Codex chat" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"conversation"}'>
+                      <strong>Codex chat</strong>
+                      <div class="question">What opens when I switch projects?</div>
+                      <div class="reply">The new product’s overview. Your previous selection clears.</div>
                     </div>
-                    <div class="mini-body">
-                      <div oai-annotatable="Feature tree" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"tree"}'>
-                        <strong>Feature tree</strong>
-                        <div>
-                          Explore the product
-                        </div>
-                        <div class="">
-                          Examine product behavior
-                        </div>
-                        <div>
-                          Work with an agent
-                        </div>
-                      </div>
-                      <div oai-annotatable="Reading area" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"reading/layout"}'>
-                        <strong>Feature description</strong><i class="line"></i><i class="line"></i>
-                        <div class="scene">
-                          Product sketch
-                        </div>
-                        <div class="scene ">
-                          Actions · Decisions · States
-                        </div>
+                    <div oai-annotatable="Selected requirement" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"discussion"}'>
+                      <strong class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tree"/></svg> Navigator</strong>
+                      <div class="crumb">Manage projects <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></div>
+                      <strong>Open and switch projects</strong>
+                      <i class="line"></i><i class="line"></i>
+                      <div class="selection" oai-annotatable="Where a project opens" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"switch/destination"}'>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-comment"/></svg> Where a project opens
                       </div>
                     </div>
                   </div>
                 </div>
-                <figcaption class="legend">
-                  Choose a feature in the tree to read its description and explore its behavior.
-                </figcaption>
+                <figcaption class="legend">The reviewer asks what opens when they switch projects. The agent can see the selected requirement and show an agreed change in the same place.</figcaption>
               </figure>
-              <section class="items">
-                <h2>Main features</h2>
-                <div class="item" oai-annotatable="Explore the product" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features"}'>
-                  <div class="branch">
-                    Explore the product<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
-                  </div>
-                  <p>Follow a feature from its purpose to its individual requirements.</p>
-                </div>
-                <div class="item" oai-annotatable="Examine product behavior" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"behavior"}'>
-                  <div class="branch">
-                    Examine product behavior<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
-                  </div>
-                  <p>Trace an action through its possible outcomes and state changes.</p>
-                </div>
-                <div class="item" oai-annotatable="Work with an agent" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"agents"}'>
-                  <div class="branch">
-                    Work with an agent<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
-                  </div>
-                  <p>Discuss a specific passage or sketch and review a change in context.</p>
-                </div>
-              </section>
-              <section oai-annotatable="How this description is organized" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/overview"}'>
-                <h2>How this description is organized</h2>
-                <p>
-                  Start with the main features above. Use cases describe who uses the product and why. The Principles section explains how a product description is organized, from the problem it addresses to the outcome of a single action.
-                </p>
-              </section>
             </div>
           </div>
         </div>
@@ -148,106 +116,95 @@
       <article id="feature">
         <header>
           <div class="top">
-            <div class="title">
-              <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Requirements Navigator<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-down"/></svg>
+            <div class="title" oai-annotatable="Project menu" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"switch"}'>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Requirements Navigator<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-down"/></svg>
             </div>
             <div class="group comment">
               <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-comment"/></svg><span>Comment</span>
             </div>
           </div>
           <div class="menu" oai-annotatable="Main navigation" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"features/navigation"}'>
-            <span class="">Overview</span><span class="on">Features</span><span class="">Use cases</span><span class="">Principles</span>
+            <span>Overview</span><span class="on">Features</span><span class="">Use cases</span><span>Principles</span><span>Global requirements</span>
           </div>
           <div class="path" oai-annotatable="Reading position" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"tree/access"}'>
-            <span class="group"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Feature tree</span>Examine product behavior
+            <span class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Feature tree</span>Explore the product <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg> Sketches
           </div>
         </header>
         <div class="page">
-          <h1>Examine product behavior</h1>
-          <p class="summary">
-            Follow an action through its possible outcomes. Decision trees and state graphs make detailed behavior available when it matters.
-          </p>
+          <h1>Sketches</h1>
+          <p class="summary" oai-annotatable="Sketches" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"sketches"}'>A sketch gives developers, architects, product managers and users a shared picture of the screen they are discussing. It shows where the essential elements belong while leaving the final design and implementation open.</p>
           <div class="layout">
             <div class="stack">
-              <figure class="sheet" oai-annotatable="Navigator layout" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"behavior"}'>
+              <figure class="sheet" oai-annotatable="The project menu in context" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"sketches/example"}'>
                 <div class="caption">
-                  <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-layout"/></svg>Navigator layout<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-comment"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layout"/></svg>The project menu in context<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-comment"/></svg>
                 </div>
                 <div class="canvas">
                   <div class="mini">
-                    <div class="group">
-                      <svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-tree"/></svg>Requirements Navigator
+                    <div class="group project-bar">
+                      <span class="group" oai-annotatable="Project menu" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"switch"}'><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tree"/></svg> Requirements Navigator <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-comment"/></svg>
                     </div>
                     <div class="mini-body">
-                      <div oai-annotatable="Feature tree" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"tree"}'>
+                      <div class="outline" oai-annotatable="Feature tree" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"tree"}'>
                         <strong>Feature tree</strong>
-                        <div>
-                          Explore the product
+                        <div class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg> Manage projects</div>
+                        <div class="children">
+                          <div>Create a project</div>
+                          <div class="active">Open and switch projects</div>
+                          <div>Discover available projects</div>
                         </div>
-                        <div class="active">
-                          Examine product behavior
-                        </div>
-                        <div>
-                          Work with an agent
-                        </div>
+                        <div class="group"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg> Explore the product</div>
                       </div>
-                      <div oai-annotatable="Reading area" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"reading/layout"}'>
-                        <strong>Examine product behavior</strong><i class="line"></i><i class="line"></i>
-                        <div class="scene">
-                          Product sketch
-                        </div>
-                        <div class="scene spot">
-                          Actions · Decisions · States
-                        </div>
+                      <div oai-annotatable="Feature description" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"reading/layout"}'>
+                        <strong>Open and switch projects</strong>
+                        <div>Choose another product to open its overview.</div>
+                        <div class="crumb">Requirements</div>
+                        <strong>Where a project opens</strong>
+                        <i class="line"></i><i class="line"></i>
                       </div>
                     </div>
                   </div>
                 </div>
-                <figcaption class="legend">
-                  The highlighted area shows where to inspect a feature’s behavior.
-                </figcaption>
+                <figcaption class="legend">The highlighted menu shows where a reader switches projects. A reviewer can annotate this part of the sketch to discuss which projects appear in the list.</figcaption>
               </figure>
               <section class="items">
                 <h2>Subfeatures</h2>
-                <div class="item" oai-annotatable="Explore actions" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"actions"}'>
-                  <div class="branch">
-                    Explore actions<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
-                  </div>
-                  <p>See what a person can do in the selected situation.</p>
-                </div>
-                <div class="item" oai-annotatable="Inspect product states" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"states"}'>
-                  <div class="branch">
-                    Inspect product states<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
-                  </div>
-                  <p>Follow an event from its starting state to its result.</p>
-                </div>
-                <div class="item" oai-annotatable="Compare possible outcomes" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"decisions"}'>
-                  <div class="branch">
-                    Compare possible outcomes<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
-                  </div>
-                  <p>Find the conditions that lead to different results for the same action or external event.</p>
-                </div>
-                <div class="item" oai-annotatable="Keep views in sync" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"views"}'>
-                  <div class="branch">
-                    Keep views in sync<svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
-                  </div>
-                  <p>Choose a feature, inspect a state and explore the available actions.</p>
+                <div class="item" oai-annotatable="Link design material" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"designs"}'>
+                  <div class="branch">Link design material <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></div>
+                  <p>A feature or interaction concept can refer to more detailed visual material as the product evolves.</p>
                 </div>
               </section>
             </div>
             <section class="items">
               <h2>Requirements</h2>
-              <div class="item" oai-annotatable="Decisions" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"behavior/decisions"}'>
-                <h3>Decisions</h3>
-                <p>Each path shows the triggering event, the relevant condition and the observable result.</p>
+              <div class="item" oai-annotatable="When to include a sketch" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"sketches/choice"}'>
+                <h3>When to include a sketch</h3>
+                <p>The product owner decides which features need a sketch. A sketch is useful when the arrangement of elements helps explain a requirement. Describe small effects, such as a button turning red on hover, in words.</p>
               </div>
-              <div class="item" oai-annotatable="States and transitions" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"behavior/states"}'>
-                <h3>States and transitions</h3>
-                <p>A loop shows when an event leaves the state unchanged, even if the data changes.</p>
+              <div class="item" oai-annotatable="Read the sketch in context" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"sketches/placement"}'>
+                <h3>Read the sketch in context</h3>
+                <p>A sketch appears directly in the content it illustrates. Readers stay on the same page. Without an explicit match for the overview, feature or selected state, the content uses the available space. No parent sketch or previously viewed sketch fills the gap.</p>
               </div>
-              <div class="item" oai-annotatable="Exceptions and dead ends" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"behavior/exceptions"}'>
-                <h3>Exceptions and dead ends</h3>
-                <p>A reader can see the outcome and any available recovery action.</p>
+              <div class="item" oai-annotatable="Layout and context" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"sketches/arrangement"}'>
+                <h3>Layout and context</h3>
+                <p>Sketches use the visual style of the Navigator to show where elements appear. For example, a message list on the left and a reading pane on the right explain where the selected message appears.</p>
+              </div>
+              <div class="item" oai-annotatable="Active detail" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"sketches/location"}'>
+                <h3>Active detail</h3>
+                <p>When a reader explores a detail, show where it belongs in the larger view. A highlight can identify the area under discussion without reproducing the product’s selection effects.</p>
+              </div>
+              <div class="item" oai-annotatable="Navigation and annotation" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"sketches/links"}'>
+                <h3>Navigation and annotation</h3>
+                <p>The sketch follows the reader’s selection in the feature tree and state graph. Readers can annotate an element in the sketch. Clicking it neither navigates to another requirement nor performs a product action.</p>
+              </div>
+              <div class="item" oai-annotatable="When the sketch changes" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"sketches/reuse"}'>
+                <h3>When the sketch changes</h3>
+                <p>Show a different sketch when the selected state has a different layout or reveals an important part of the screen. Keep the same sketch when only the data or visual feedback changes.</p>
+              </div>
+              <div class="item" oai-annotatable="Which selection determines the sketch" oai-annotation-metadata='{"project":"navigator","file":"requirements/navigator.yaml","target":"sketches/selection"}'>
+                <h3>Which selection determines the sketch</h3>
+                <p>Opening a feature shows its overview sketch if available. Choosing a state shows only a sketch linked to that state. Inspecting an action or a possible outcome leaves the current sketch in place. Selecting the destination state shows the resulting situation.</p>
               </div>
             </section>
           </div>

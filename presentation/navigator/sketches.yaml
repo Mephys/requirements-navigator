@@ -1,68 +1,66 @@
 bindings:
   /: overview
-  features: overview
-  reading: feature
+  overview: overview
+  sketches: feature
+  switch: feature
   behavior: behavior
-  views: feature
-  views/feature: feature
   views/state: behavior
 sketches:
   overview:
     type: panel
-    name: Product overview
-    target: features/overview
+    name: Discussing a requirement in Codex
+    target: overview/introduction
     children:
-      - {type: bar, text: Requirements Navigator}
-      - type: section
-        name: Main navigation
-        target: features
-        children:
-          - {type: text, text: "Overview   ·   Features   ·   Use cases   ·   Principles"}
       - type: row
         children:
           - type: column
-            name: Product introduction
-            target: features/overview
+            name: Codex chat
+            target: conversation
             children:
-              - {type: title, text: The problem}
-              - {type: line}
-              - {type: line}
-              - {type: title, text: Product vision}
-              - {type: line}
+              - {type: title, text: Codex chat}
+              - {type: node, text: What opens when I switch projects?}
+              - {type: text, text: The new product’s overview. Your previous selection clears.}
           - type: column
-            name: Main features
-            target: features/branches
+            name: Selected requirement
+            target: discussion
             children:
-              - {type: muted, text: Main features}
-              - {type: text, text: Explore the product}
-              - {type: text, text: Examine product behavior}
-              - {type: text, text: Work with an agent}
+              - {type: title, text: Navigator}
+              - {type: muted, text: Manage projects}
+              - {type: text, text: Open and switch projects}
+              - {type: line}
+              - {type: active, text: Where a project opens, target: switch/destination}
+      - {type: muted, text: "The reviewer asks what opens when they switch projects. The agent can see the selected requirement and show an agreed change in the same place."}
   feature:
     type: panel
-    name: Reading a feature
-    target: reading
+    name: The project menu in context
+    target: sketches/example
     children:
-      - {type: bar, text: Requirements Navigator}
+      - {type: active, name: Project menu, text: "Requirements Navigator  ▾", target: switch}
       - type: row
         children:
           - type: column
             name: Feature tree
             target: tree
             children:
-              - {type: muted, text: Feature tree}
-              - {type: text, text: Explore the product}
-              - {type: text, text: Browse the feature tree}
-              - {type: active, text: Read product descriptions}
+              - {type: title, text: Feature tree}
+              - {type: text, text: "⌄ Manage projects"}
+              - type: section
+                children:
+                  - {type: text, text: Create a project}
+                  - {type: node, text: Open and switch projects}
+                  - {type: text, text: Discover available projects}
+              - {type: text, text: "› Explore the product"}
           - type: column
             name: Feature description
-            target: reading/text
+            target: reading/layout
             children:
-              - {type: title, text: Description}
-              - {type: line}
-              - {type: line}
+              - {type: title, text: Open and switch projects}
+              - {type: text, text: Choose another product to open its overview.}
               - {type: muted, text: Requirements}
-              - {type: text, text: Read the sketch in context}
+              - {type: text, text: Where a project opens, target: switch/destination}
               - {type: line}
+              - {type: line}
+      - {type: muted, text: "The highlighted menu shows where a reader switches projects. A reviewer can annotate this part of the sketch to discuss which projects appear in the list."}
   behavior:
     type: panel
     name: Linked views of a selected case
@@ -73,7 +71,7 @@ sketches:
         name: Reading path
         target: tree/selection
         children:
-          - {type: muted, text: "Examine product behavior  /  Keep views in sync"}
+          - {type: muted, text: "Examine product behavior  /  Synchronized navigation"}
           - {type: text, text: "Description   ·   Actions   ·   Decisions   ·   States"}
       - type: section
         name: Shared selection
