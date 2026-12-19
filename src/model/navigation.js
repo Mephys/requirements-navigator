@@ -176,7 +176,7 @@ export function describe(m, p) {
     f = m.features?.[id],
     c = f?.cases?.[p.case]
   let item = f || m,
-    kind = f ? 'Feature' : 'Product',
+    kind = 'Feature',
     key = id
   if (p.state) {
     item = f.states[p.state]

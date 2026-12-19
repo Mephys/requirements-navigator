@@ -1,6 +1,5 @@
 bindings:
   /: overview
-  overview: overview
   sketches: feature
   switch: feature
   behavior: behavior
@@ -9,7 +8,7 @@ sketches:
   overview:
     type: panel
     name: Sketch – Requirements Navigator within Codex
-    target: overview/introduction
+    target: features/introduction
     children:
       - type: row
         children:
@@ -19,7 +18,7 @@ sketches:
             children:
               - {type: title, text: Codex chat}
               - {type: node, text: What opens when I switch projects?}
-              - {type: text, text: The new product’s overview. Your previous selection clears.}
+              - {type: text, text: The new product’s root feature. Your previous selection clears.}
           - type: column
             name: Selected requirement
             target: discussion
@@ -55,7 +54,7 @@ sketches:
             target: reading/layout
             children:
               - {type: title, text: Open and switch projects}
-              - {type: text, text: Choose another product to open its overview.}
+              - {type: text, text: Choose another product to open its root feature.}
               - {type: muted, text: Requirements}
               - {type: text, text: Where a project opens, target: switch/destination}
               - {type: line}

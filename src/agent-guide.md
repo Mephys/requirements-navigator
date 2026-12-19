@@ -5,7 +5,7 @@ Run these commands from the product repository root. The CLI shares a local view
 ## Open or discuss
 
 - For references to the current view, run `requirements-navigator context` first. Confirm the selected product and passage. The selection can change between requests.
-- Use `requirements-navigator list` to find products and their files. Use `requirements-navigator start` to keep the current position, or `requirements-navigator open <id>` to open an overview.
+- Use `requirements-navigator list` to find products and their files. Use `requirements-navigator start` to keep the current position, or `requirements-navigator open <id>` to open the root feature.
 - Open the printed local URL in Codex's right pane, reusing an existing tab. If the pane is unavailable, share the URL. Keep the discussion in chat. An annotation identifies a passage or sketch to discuss.
 - For a walkthrough, use `requirements-navigator open shop feature:cancellation view:decisions`. Compare the five cancellation cases in this fictional shop.
 - Use `requirements-navigator focus <id> feature:<feature> [state:<state>] [action:<action>] [case:<case>] [view:<view>]` to change the reading position. Views are features, actions, decisions and states. You can also focus a requirement with feature:<feature> requirement:<id>, or use section:useCases or section:principles.

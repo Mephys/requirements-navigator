@@ -70,7 +70,7 @@ features:
   create:
     parents: [projects]
     title: Create a project
-    description: Describe the product and its purpose in chat. The agent can create the project and open its overview before you have specified any features.
+    description: Describe the product and its purpose in chat. The agent can create the project and open its root feature before you have added any branches to the root feature.
     actions:
       create:
         title: Create a project from chat
@@ -78,7 +78,7 @@ features:
       new:
         action: create
         when: The project identifier is available.
-        then: Save the specification in the project’s own requirements folder, make it available in the project menu and open its overview.
+        then: Save the specification in the project’s own requirements folder, make it available in the project menu and open its root feature.
       existing:
         action: create
         when: Another project already uses this identifier.
@@ -87,19 +87,19 @@ features:
   switch:
     parents: [projects]
     title: Open and switch projects
-    description: The project menu at the top shows the current product. Choose another product to open its overview or ask the agent to open it in Codex.
+    description: The project menu at the top shows the current product. Choose another product to open its root feature or ask the agent to open it in Codex.
     related: [discovery, context]
     requirements:
       destination:
         title: Where a project opens
-        description: Switching projects opens the new product overview. The feature, passage, state, action and outcome from the previous product no longer apply.
+        description: Switching projects opens the root feature of the new product. The feature, passage, state, action and outcome from the previous product no longer apply.
     actions:
       switch:
         title: Choose another project
     cases:
       overview:
         action: switch
-        then: Show the selected product name and overview. Clear the previous selection and show only the new product’s content.
+        then: Show the selected product name and root feature. Clear the previous selection and show only the new product’s content.
 
   repositories:
     parents: [projects]
@@ -148,7 +148,7 @@ features:
         description: Each project keeps its .yaml file in its own requirements folder. The filename without the extension identifies the project. The Navigator lists specifications from registered local repositories alongside its own specification and the projects under examples/. Use lowercase letters, digits and hyphens, starting with a letter or digit. The bundled projects need no separate registration. A duplicate identifier makes the selection ambiguous and fails validation.
       inclusion:
         title: What appears in the menu
-        description: A valid product needs a title and a description or purpose. Features and sketches are optional. If a separate presentation is present, its references must resolve. Only projects that load successfully appear in the menu.
+        description: The root feature needs a title and a description or purpose. Further features, use cases and sketches are optional. If a separate presentation is present, its references must resolve. Only projects that load successfully appear in the menu.
 
   features:
     title: Explore the product
@@ -158,10 +158,20 @@ features:
         title: Open a feature
       return:
         title: Return to a parent
+      read:
+        title: Open the root feature
     cases:
+      illustrated:
+        action: read
+        when: The root feature has sketches.
+        then: Show the first paragraph, its sketches in the specified order and the rest of the description. Keep the root selected in the tree.
+      plain:
+        action: read
+        when: The root feature has no sketches.
+        then: Show the available text and navigation without an empty illustration area.
       enter:
         action: open
-        when: The feature has subfeatures.
+        when: The feature contains other features.
         then: Show its description and immediate branches. Start with no state or action selected.
       leaf:
         action: open
@@ -172,11 +182,17 @@ features:
         then: Show the selected ancestor and its immediate branches.
     requirements:
       overview:
-        title: What the overview explains
-        description: A newcomer can read who uses the product, what they can accomplish and why it matters. The overview introduces the main use cases. The feature tree is the starting point for individual capabilities.
+        title: What the root feature explains
+        description: A newcomer can read who uses the product, what they can accomplish and why it matters. The root introduces the main use cases. The feature tree is the starting point for individual capabilities.
+      introduction:
+        title: Introduce the product before the sketches
+        description: Under the first paragraph, show the Navigator in Codex and then the main view on its own. Highlight the Navigator pane and connect it to the larger sketch. Both illustrations are passive. The list of features belongs in the feature tree.
+      use-cases:
+        title: Main use cases
+        description: On the Navigator’s root feature, follow the introduction and sketches with Motivation and Product vision. Then show all five main use cases with their headings and full descriptions.
       navigation:
-        title: Reach the main sections from any page
-        description: Overview, Features, Use cases, Principles and Global requirements are available above the content. Their position stays the same when the reader moves between the overview, a feature and its details. Reading a long description never requires scrolling to its end to find the next view.
+        title: Navigate through the feature tree
+        description: The tree on the left starts with the product itself. The right pane shows the selected feature. The path above it links to its ancestors. Reading the root again takes one click on the product name. Use cases and principles are part of the root description.
       branches:
         title: Feature descriptions
         description: Selecting a feature in the tree shows what it does and which features it contains. A newcomer can follow the description without reading the code or opening the detailed decisions and states.
@@ -191,41 +207,17 @@ features:
           For example, a product may contain a fully specified messaging feature and a settings feature described in a single sentence.
           Both remain accessible through the same feature tree.
 
-  overview:
-    parents: [features]
-    title: Product overview
-    description: The opening page explains the problem, who faces it and what the product should make possible. An optional sketch shows the main screen in the context of the people who use it.
-    requirements:
-      introduction:
-        title: Introduce the product before the sketch
-        description: Place the overview sketch directly below the first paragraph. A short caption connects the layout to the main tasks. The list of features belongs in the feature tree.
-      use-cases:
-        title: Main use cases
-        description: On the Navigator’s start page, follow the introduction and sketch with Motivation and Product vision. Then show all five main use cases with their headings and full descriptions.
-    actions:
-      read:
-        title: Open the overview
-    cases:
-      illustrated:
-        action: read
-        when: The product has an overview sketch.
-        then: Show the sketch immediately below the first paragraph, followed by its caption and the rest of the overview. Keep the main sections accessible above the content.
-      plain:
-        action: read
-        when: The product has no overview sketch.
-        then: Show the available text and navigation without an empty illustration area.
-
   tree:
     parents: [features]
     title: Browse the feature tree
-    description: Explore the structure of the product while keeping the current passage in view. Expand a branch to see its subfeatures or select a name to read about it.
+    description: Start at the product and follow one branch at a time. Expand a branch to see the features it contains. Select a name to read about that feature.
     requirements:
       branches:
         title: Show where the tree continues
-        description: Only a feature with subfeatures has an expand control. Actions and individual requirements belong to the feature they describe.
+        description: The product is the root feature. Each branch lists only the features directly inside it. Only features that contain other features have an expand control. Actions and requirements stay with the feature they describe.
       access:
         title: Jump directly to a feature
-        description: The feature tree is accessible from every page. Readers can expand a deep branch and choose a feature without opening each parent page. A narrow screen can show the tree on demand. A wide screen can keep it beside the reading area.
+        description: The tree stays beside the feature preview. Readers can expand a deep branch and choose a feature without opening each parent page. Full width temporarily hides the tree.
       selection:
         title: Keep the reading position
         description: Opening or closing a branch leaves the selected passage, sketch and graph unchanged. The path above the description identifies the selected feature even if a parent is collapsed.
@@ -340,11 +332,11 @@ features:
   use-cases:
     parents: [features]
     title: Read use cases
-    description: The Use cases section pairs each role with its goal. For example, a developer needs to find every outcome of a cancellation request, while a new team member may only want to know when an order can be cancelled.
+    description: Use cases are optional. Each one describes what a person in a particular role wants to achieve. For example, a developer needs to find every outcome of a cancellation request, while a new team member may only want to know when an order can be cancelled.
     requirements:
       roles:
         title: Read goals across features
-        description: Present each role with its goal in one place. A goal can involve several features. The reader can open Use cases directly without selecting a feature or a graph.
+        description: Present each role with its goal in one place. A goal can involve several features. The reader can read the main use cases on the root feature without opening a graph.
 
   principles:
     parents: [features]
@@ -353,7 +345,7 @@ features:
     requirements:
       reference:
         title: Read principles independently
-        description: Show each principle with its explanation. A reader can consult it from any feature without opening a behavior graph.
+        description: Show each principle with its explanation. A reader can return to the root through the path and expand Principles without opening a behavior graph.
 
   behavior:
     title: Examine product behavior
@@ -639,10 +631,24 @@ features:
         description: Store presentation material, the reading position and the application code separately from the product requirements.
 
 principles:
-  global-requirements:
-    title: Global requirements
+  refinement:
+    title: Progressive refinement
+    description: >-
+      A product can start with a purpose and a few features. One branch may describe a goal in a sentence while another defines actions, conditions and exceptions.
+      Both remain readable as the specification grows.
+  clarity:
+    title: Low effort for the reviewer
+    description: A reader can follow a feature from the overview without inspecting every condition or transition. Keep detailed behavior available on demand and the Navigator economical to maintain.
+  organization:
+    title: How requirements are structured
     description: |-
-      These requirements apply throughout the Navigator.
+      A feature describes what someone can do. A requirement specifies what must be true for that feature. The same distinction applies at every level.
+
+      The product itself is the root feature. It can contain features, each of which can contain further features. For example, the Requirements Navigator includes “Manage projects”, which includes “Register local repositories”. Both are features.
+
+      Place each requirement on the narrowest feature to which it applies. A functional requirement describes behavior. A non-functional requirement describes a quality or constraint. Either can apply to one branch or to the whole product.
+
+      The feature tree must keep the selected passage visible when a branch closes. That requirement belongs to “Browse the feature tree”. The following three requirements apply to the entire Navigator and belong to its root feature.
 
       Continuity across sessions
 
@@ -656,28 +662,13 @@ principles:
 
       The Navigator manages its own requirements using the same model it uses for other products.
 
-  refinement:
-    title: Progressive refinement
-    description: >-
-      A product can start with a purpose and a few features. One branch may describe a goal in a sentence while another defines actions, conditions and exceptions.
-      Both remain readable as the specification grows.
-  clarity:
-    title: Low effort for the reviewer
-    description: A reader can follow a feature from the overview without inspecting every condition or transition. Keep detailed behavior available on demand and the Navigator economical to maintain.
-  organization:
-    title: How requirements are organized
-    description: |-
-      A feature description explains what the product makes possible. Its requirements specify what must be true for that feature. Global requirements have a separate section alongside Use cases and Principles.
-
-      A functional requirement describes what the product does. A non-functional requirement describes a quality or constraint. Both belong at the narrowest level where they apply. For example, keeping the selected passage visible when a branch closes belongs to the feature tree. The dark theme applies across the product and belongs in Global requirements.
-
   introduction:
-    title: What belongs in the overview?
+    title: What belongs in the root description?
     description: The product description introduces the people who use the product and what they can accomplish. The problem describes what is difficult today and for whom. The vision explains what should become possible. The purpose summarizes why the product exists. An optional sketch illustrates the main view and how people use it. The feature tree groups the main capabilities.
   use-cases:
     title: What is a use case?
     description: |-
-      A use case connects a person’s role to a goal. Several features can contribute to one goal.
+      A use case describes what someone in a particular role wants to achieve. A goal can involve several features. A feature can serve several goals or stand on its own without a use case.
 
       For example, a new team member wants to learn how a product works, one feature at a time. Reading the overview and following a branch of the feature tree both serve that goal. A developer might follow the same branch to check which outcomes to implement.
   principles:
@@ -689,7 +680,7 @@ principles:
   structure:
     title: Features, actions and requirements
     description: |-
-      A feature describes a capability that merits its own explanation. A subfeature explains a part of that capability in its own right. A shared feature can have several parents and one description.
+      Give a capability its own feature when it needs a separate explanation, even if it is part of another feature. A shared feature can have several parents and one description.
 
       A dedicated part of the application, a new view or a substantially different kind of content can justify a separate explanation. Revealing more items of the same kind usually needs only an action and a requirement describing the result.
 
@@ -703,7 +694,7 @@ principles:
 
       A case describes one possible response to an action or event. That trigger starts the case. A condition distinguishes it from other cases with the same trigger. The outcome describes what someone can observe. A decision groups the alternative paths from that trigger to their outcomes.
 
-      For example, opening a feature with subfeatures reveals its immediate branches. Opening a feature with only a short description shows that text and the path back. The decision tree groups these cases under the same action.
+      For example, opening a feature that contains other features reveals its immediate branches. Opening a feature with only a short description shows that text and the path back. The decision tree groups these cases under the same action.
   transitions:
     title: States and transitions
     description: |-

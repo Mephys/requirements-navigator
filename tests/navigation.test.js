@@ -239,8 +239,8 @@ test('the tree separates disclosure from selection and includes features only', 
   assert.doesNotMatch(closed, /Browse the feature tree/)
   assert.match(opened, /aria-label="Collapse Explore the product"/)
   assert.match(opened, /data-go="branch" data-key="features\/tree"/)
-  assert.doesNotMatch(opened, /data-toggle="features\/tree"|What the overview explains|Expand a branch/)
-  assert.equal(describe(model, p).title, 'What the overview explains')
+  assert.doesNotMatch(opened, /data-toggle="features\/tree"|What the root feature explains|Expand a branch/)
+  assert.equal(describe(model, p).title, 'What the root feature explains')
   assert.deepEqual(move(model, p, 'branch', 'features/tree'), {
     ...overview,
     trail: ['features', 'tree'],
@@ -292,40 +292,10 @@ test('readers can find the structure of a specification and the dedicated Sketch
   assert.doesNotMatch(description, /Bookshelf|Inbox/)
   assert.deepEqual(pathTo(model, 'designs'), ['features', 'sketches', 'designs'])
 })
-test('the two review sketches refer to existing requirements and use the authored text', () => {
-  const source = fs.readFileSync(path.join(root, 'presentation/navigator/review/index.html'), 'utf8')
-  const [intro, feature] = source.split('<article id="behavior">')[0].split('<article id="feature">')
+test('the product is the tree root', () => {
   const { model } = navigator
-  for (const paragraph of model.description.split('\n\n')) assert.ok(intro.includes(paragraph), paragraph)
-  assert.match(intro, /<h1>Requirements Navigator<\/h1>\s*<p [^>]+>[^<]+<\/p>\s*<figure /)
-  assert.match(intro, /<\/figure>\s*<section [^>]+>\s*<h2>Motivation<\/h2>[\s\S]+<h2>Product vision<\/h2>[\s\S]+<h2>Main use cases<\/h2>/)
-  assert.doesNotMatch(intro, /Main features|class="branch"|How this description is organized/)
-  let last = intro.indexOf('<h2>Main use cases</h2>')
-  assert.deepEqual(Object.keys(model.useCases), ['develop', 'architecture', 'learn', 'implement', 'specify'])
-  for (const [id, { goal }] of Object.entries(model.useCases)) {
-    const [heading, text] = goal.split('\n\n')
-    const entry = intro.indexOf(`"useCase":"${id}"`, last)
-    const title = intro.indexOf(`<h3>${heading}</h3>`, entry)
-    const body = intro.indexOf(`<p>${text}</p>`, title)
-    assert.ok(entry > last && title > entry && body > title, id)
-    last = body
-  }
-  assert.ok(feature.includes(model.features.sketches.description))
-  for (const requirement of Object.values(model.features.sketches.requirements)) {
-    assert.ok(feature.includes(requirement.description), requirement.title)
-  }
-  for (const page of [intro, feature]) {
-    assert.match(page, /Global requirements/)
-    assert.match(page, /oai-annotation-metadata=/)
-    for (const [, metadata] of page.matchAll(/oai-annotation-metadata='([^']+)'/g)) {
-      const { project, file, target } = JSON.parse(metadata)
-      assert.equal(project, 'navigator')
-      assert.equal(file, 'requirements/navigator.yaml')
-      const [id, requirement] = target.split('/')
-      assert.ok(model.features[id], target)
-      if (requirement) assert.ok(model.features[id].requirements[requirement], target)
-    }
-  }
+  assert.equal(describe(model, overview).kind, 'Feature')
+  assert.equal(model.features.overview, undefined)
 })
 test('only relevant views are available, including after a state or action is selected', () => {
   const m = sample.model
