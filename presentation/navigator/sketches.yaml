@@ -21,7 +21,7 @@ sketches:
             target: conversation
             children:
               - {type: title, text: Codex chat}
-              - {type: text, text: What opens when I switch projects?}
+              - {type: text, text: All content is created and edited through your AI agent.}
           - type: column
             name: Navigator pane
             target: tree

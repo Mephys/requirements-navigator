@@ -2,7 +2,9 @@ title: Requirements Navigator
 description: |-
   The Requirements Navigator is an AI-assisted tool for defining, exploring and developing software products. Designed for use within Codex, it combines a visual representation of the product with an AI agent that maintains its requirements through conversation and annotations.
 
-  Discuss the product with your AI agent on the left while exploring its requirements on the right. Annotate individual elements to discuss or refine them directly.
+  You explore the product in the Navigator. All content is created, modified and maintained through your AI agent in Codex. Simply describe what you want to add, change or remove in conversation, or annotate individual elements directly.
+
+  Your agent knows which project, feature or requirement you are examining, including selected actions, outcomes and states. You can discuss what you see without having to explain where to find it.
 
   Motivation
 
@@ -645,6 +647,9 @@ features:
       position:
         title: Reopen the same passage
         description: A reference identifies the current position independently of the conversation. The Navigator can open that position from another conversation.
+      text-selection:
+        title: Discuss selected text in chat
+        description: When you select any part of the text in the Navigator and switch to Codex chat, the agent can identify the exact words you selected and where they appear in the specification. You can refer to the selection without copying it into the chat or creating an annotation.
 
   review:
     parents: [agents]
