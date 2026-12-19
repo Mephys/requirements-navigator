@@ -63,7 +63,10 @@ export function readPresentation(root, product, model) {
       const f = model.features?.[id(feature)]
       check(f && !rest.length && (!state || f.states?.[id(state)]), 'Unknown sketch binding ' + address)
     }
-    check(Object.hasOwn(data.sketches, id(name)), 'Unknown sketch ' + name)
+    const names = Array.isArray(name) ? name : [name]
+    check(names.length && new Set(names).size === names.length, 'Expected distinct sketches at ' + address)
+    for (const key of names)
+      check(Object.hasOwn(data.sketches, id(key)), 'Unknown sketch ' + key)
   }
   return { ...data, version: createHash('sha256').update(source).digest('hex') }
 }

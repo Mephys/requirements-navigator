@@ -63,11 +63,19 @@ function sketchPart(part, p, file) {
       : ''
   return `<div class="s-${part.type}"${tagged}>${esc(part.text)}${(part.children || []).map((child) => sketchPart(child, p, file)).join('')}</div>`
 }
-function sketch(p, name, part, file) {
-  return `<figure id="wireframe"${annotation(p, part.name || 'Wireframe', file, { sketch: name })}>
-    <figcaption>${icon('sketch')} Wireframe
-    <button class="note" data-comment="wireframe" aria-label="Comment on wireframe" title="Comment on wireframe">${icon('note')}</button></figcaption>
-    <div class="canvas">${sketchPart(part, p, file)}</div></figure>`
+function illustrations(product, p, mode, file) {
+  const names = mode.names || (mode.name ? [mode.name] : [])
+  if (!names.length) return ''
+  const pictures = names.map((name) => {
+    const part = product.presentation.sketches[name]
+    const id = 'sketch-' + name
+    const label = part.name || 'Sketch'
+    return `<figure id="${id}"${annotation(p, label, file, { sketch: name })}>
+      <figcaption>${icon('sketch')} ${esc(label)}
+      <button class="note" data-comment="${id}" aria-label="Comment on sketch">${icon('note')}</button></figcaption>
+      <div class="canvas">${sketchPart(part, p, file)}</div></figure>`
+  })
+  return '<div class="illustrations">' + pictures.join('<div class="connector" aria-hidden="true"></div>') + '</div>'
 }
 
 const sectionFor = (p) => p.section || (p.useCase ? 'useCases' : p.principle ? 'principles' : undefined)
@@ -273,8 +281,8 @@ function render(product, p, mode) {
   const feature = { project: p.project, trail: p.trail, view: 'features' }
   const intro = `<section id="description"${annotation(feature, item.title, file, { kind: 'Feature' })}>
     <h1>${esc(item.title)}</h1>${paragraphs(first)}</section>`
-  const visual = mode.name ? sketch(p, mode.name, product.presentation.sketches[mode.name], file) : ''
-  if (!f) return path + intro + '<div class="prose">' + text + '</div>' + references(m, p, file)
+  const visual = illustrations(product, p, mode, file)
+  if (!f) return path + intro + visual + '<div class="prose">' + text + '</div>' + references(m, p, file)
   return path + intro + paragraphs(rest.join('\n\n')) + visual + requirements(m, p, f, file) +
     behavior(m, p, f, file) + resources(m, f)
 }

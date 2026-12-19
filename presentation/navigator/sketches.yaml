@@ -1,14 +1,18 @@
 bindings:
-  /: overview
+  /: [codex, main-view]
+  tree: tree
+  reading: compact
+  reading/compact: compact
+  reading/detail: detail
   sketches: feature
   switch: feature
   behavior: behavior
   views/state: behavior
 sketches:
-  overview:
+  codex:
     type: panel
-    name: Sketch – Requirements Navigator within Codex
-    target: features/introduction
+    name: Requirements Navigator in Codex
+    target: features/overview
     children:
       - type: row
         children:
@@ -17,48 +21,168 @@ sketches:
             target: conversation
             children:
               - {type: title, text: Codex chat}
-              - {type: node, text: What opens when I switch projects?}
-              - {type: text, text: The new product’s root feature. Your previous selection clears.}
+              - {type: text, text: What opens when I switch projects?}
           - type: column
-            name: Selected requirement
-            target: discussion
+            name: Navigator pane
+            target: tree
             children:
-              - {type: title, text: Navigator}
-              - {type: muted, text: Manage projects}
-              - {type: text, text: Open and switch projects}
-              - {type: line}
-              - {type: active, text: Where a project opens, target: switch/destination}
-      - {type: muted, text: "Discuss the product with your AI agent on the left while exploring its requirements on the right. Annotate individual elements to discuss or refine them directly."}
+              - {type: bar, text: "Select project ▾", target: switch}
+              - type: row
+                children:
+                  - type: column
+                    name: Feature tree
+                    target: tree/branches
+                    children:
+                      - {type: title, text: Feature tree}
+                      - type: node
+                        children:
+                          - {type: line}
+                          - type: node
+                            children:
+                              - {type: line}
+                              - {type: active, name: Selected feature, target: reading}
+                          - {type: line}
+                          - {type: line}
+                  - type: column
+                    name: Feature preview
+                    target: reading
+                    children:
+                      - {type: muted, text: "Project › Feature › Feature", target: reading/layout}
+                      - {type: title, text: Feature description}
+                      - {type: text, text: What the feature makes possible.}
+                      - {type: text, text: "› Requirements", target: reading/text}
+                      - {type: text, text: "› Behavior", target: reading/detail}
+  main-view:
+    type: panel
+    name: Main view
+    target: features/navigation
+    children:
+      - {type: bar, text: "Select project ▾", target: switch}
+      - type: row
+        children:
+          - type: column
+            name: Feature tree
+            target: tree/branches
+            children:
+              - {type: title, text: Feature tree}
+              - type: node
+                children:
+                  - {type: line}
+                  - type: node
+                    children:
+                      - {type: line}
+                      - {type: active, name: Selected feature, target: reading}
+                  - {type: line}
+                  - {type: line}
+          - type: column
+            name: Feature preview
+            target: reading
+            children:
+              - {type: muted, text: "Project › Feature › Feature", target: reading/layout}
+              - {type: title, text: Feature description}
+              - {type: text, text: What the feature makes possible.}
+              - {type: text, text: "› Requirements", target: reading/text}
+              - {type: text, text: "› Behavior", target: reading/detail}
+  tree:
+    type: panel
+    name: Expand a branch and read one feature
+    target: tree
+    children:
+      - {type: bar, text: "Requirements Navigator  ▾", target: switch}
+      - type: row
+        children:
+          - type: column
+            name: Expanded feature tree
+            target: tree/branches
+            children:
+              - {type: muted, text: Feature tree}
+              - {type: text, text: "⌄ Manage projects", target: projects}
+              - {type: text, text: "│   Create a project", target: create}
+              - {type: text, text: "│   Open and switch projects", target: switch}
+              - {type: active, text: Register local repositories, target: repositories}
+              - {type: text, text: "└   Discover available projects", target: discovery}
+              - {type: text, text: "› Explore the product", target: features}
+              - {type: text, text: "› Examine product behavior", target: behavior}
+              - {type: text, text: "› Work with AI", target: agents}
+              - {type: text, text: Persistence, target: persistence}
+          - type: column
+            name: Selected feature
+            target: tree/selection
+            children:
+              - {type: muted, text: "Requirements Navigator  ›  Manage projects"}
+              - {type: title, text: Register local repositories, target: repositories}
+              - {type: text, text: "Ask the agent to add a local repository. Each product specification in its requirements folder appears separately in the existing project menu. The Navigator remembers the folder across sessions."}
+              - {type: muted, text: Requirements, target: reading/compact}
+              - {type: text, text: Local paths only, target: repositories/local}
+              - {type: text, text: Remember repositories on this machine, target: repositories/remember}
+              - {type: text, text: Remember unavailable repositories, target: repositories/unavailable}
+  compact:
+    type: panel
+    name: Requirements collapsed
+    target: reading/compact
+    children:
+      - {type: bar, text: "Requirements Navigator  ▾", target: switch}
+      - type: section
+        name: Reading position
+        target: reading/layout
+        children:
+          - {type: muted, text: "Requirements Navigator  ›  Manage projects"}
+          - {type: title, text: Register local repositories, target: repositories}
+          - {type: text, text: "Ask the agent to add a local repository. Each product specification in its requirements folder appears separately in the existing project menu. The Navigator remembers the folder across sessions."}
+      - type: section
+        name: Collapsed requirements
+        target: reading/compact
+        children:
+          - {type: title, text: "› Requirements  3"}
+          - {type: text, text: "› Behavior", target: reading/detail}
+  detail:
+    type: panel
+    name: Read each requirement in full
+    target: reading/text
+    children:
+      - {type: bar, text: "Requirements Navigator  ▾", target: switch}
+      - type: section
+        name: Reading position
+        target: reading/layout
+        children:
+          - {type: muted, text: "Requirements Navigator  ›  Manage projects"}
+          - {type: title, text: Register local repositories, target: repositories}
+          - {type: text, text: "Ask the agent to add a local repository. Each product specification in its requirements folder appears separately in the existing project menu. The Navigator remembers the folder across sessions."}
+      - type: section
+        name: Expanded requirements
+        target: reading/text
+        children:
+          - {type: title, text: "⌄ Requirements  3"}
+      - type: section
+        name: Local paths only
+        target: repositories/local
+        children:
+          - {type: text, text: Local paths only}
+          - {type: muted, text: "Register a directory on this computer. Remote URLs and network shares cannot be registered."}
+      - type: section
+        name: Remember repositories on this machine
+        target: repositories/remember
+        children:
+          - {type: text, text: Remember repositories on this machine}
+          - {type: muted, text: "Store the registered paths locally outside version control. The specifications and their sketches stay in their respective projects."}
+      - type: section
+        name: Remember unavailable repositories
+        target: repositories/unavailable
+        children:
+          - {type: text, text: Remember unavailable repositories}
+          - {type: muted, text: "If a repository becomes unavailable, retain its registration. Its products become available again when it returns. If the directory moves, the agent can remove the old path and register the new one."}
   feature:
     type: panel
     name: The project menu in context
     target: sketches/example
     children:
-      - {type: active, name: Project menu, text: "Requirements Navigator  ▾", target: switch}
-      - type: row
+      - {type: bar, text: "Requirements Navigator  ▴", name: Project menu, target: switch}
+      - type: section
+        name: Available projects
+        target: discovery
         children:
-          - type: column
-            name: Feature tree
-            target: tree
-            children:
-              - {type: title, text: Feature tree}
-              - {type: text, text: "⌄ Manage projects"}
-              - type: section
-                children:
-                  - {type: text, text: Create a project}
-                  - {type: node, text: Open and switch projects}
-                  - {type: text, text: Discover available projects}
-              - {type: text, text: "› Explore the product"}
-          - type: column
-            name: Feature description
-            target: reading/layout
-            children:
-              - {type: title, text: Open and switch projects}
-              - {type: text, text: Choose another product to open its root feature.}
-              - {type: muted, text: Requirements}
-              - {type: text, text: Where a project opens, target: switch/destination}
-              - {type: line}
-              - {type: line}
+          - {type: active, text: "✓  Requirements Navigator", target: switch/destination}
+          - {type: text, text: "Fictional example · Online shop", target: discovery/inclusion}
       - {type: muted, text: "The highlighted menu shows where a reader switches projects. A reviewer can annotate this part of the sketch to discuss which projects appear in the list."}
   behavior:
     type: panel
@@ -71,7 +195,7 @@ sketches:
         target: tree/selection
         children:
           - {type: muted, text: "Examine product behavior  /  Synchronized navigation"}
-          - {type: text, text: "Description   ·   Actions   ·   Decisions   ·   States"}
+          - {type: text, text: "⌄ Behavior"}
       - type: section
         name: Shared selection
         target: views/context

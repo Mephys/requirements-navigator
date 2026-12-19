@@ -32,15 +32,12 @@ export function resolvePosition(m, position) {
 }
 export { move, sketchFor }
 function sketchFor(p, presentation) {
-  if (readingText(p)) return {}
-  const feature = p.trail.at(-1)
+  if (p.section || p.useCase || p.principle) return {}
+  const feature = p.trail.at(-1) || '/'
   const address = p.state ? feature + '/' + p.state : feature
-  const name = Object.hasOwn(presentation.bindings, address) ? presentation.bindings[address] : undefined
-  const hasSketches = Object.keys(presentation.bindings).some(
-    (k) => k === feature || k.startsWith(feature + '/'),
-  )
-  if (p.state && !name && hasSketches) return { hint: 'No sketch for this state.' }
-  return { name }
+  const binding = presentation.bindings[address]
+  if (Array.isArray(binding)) return { names: binding }
+  return binding ? { name: binding } : {}
 }
 function move(m, p, kind, key) {
   const { project, view, trail, state } = p

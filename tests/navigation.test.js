@@ -139,7 +139,7 @@ test('a missing sketch never inherits an unrelated example', () => {
   delete presentation.bindings['selection/empty']
   const empty = focus('empty')
   const result = sketchFor(empty, presentation)
-  assert.equal(result.hint, 'No sketch for this state.')
+  assert.deepEqual(result, {})
   assert.doesNotMatch(render(sample, empty, result), /<figure|Book pages/)
   const settings = choose(choose(empty, 'ancestor', '0'), 'feature', 'settings')
   assert.equal(settings.state, undefined)
@@ -259,17 +259,29 @@ test('references read as complete chapters without unrelated controls', () => {
   const focused = render(navigator, detail, sketchFor(detail, navigator.presentation))
   assert.match(focused, /data-group="requirements" open/)
   assert.match(focused, /data-group="behavior"/)
+  assert.match(focused, /id="sketch-compact"/)
   assert.equal(
     sketchFor({ ...overview, principle: 'clarity' }, { bindings: { '/': 'mail' } }).name,
     undefined,
   )
 })
-test('the product is the tree root and includes the main use cases', () => {
+test('the product is the tree root and its own introduction contains both passive sketches', () => {
   const { model, presentation } = navigator
   const html = render(navigator, overview, sketchFor(overview, presentation))
   assert.equal(describe(model, overview).kind, 'Feature')
   assert.equal(model.features.overview, undefined)
-  assert.match(html, /Motivation[\s\S]+Product vision[\s\S]+Main use cases/)
+  assert.match(html, /<h1>Requirements Navigator<\/h1>[\s\S]+?<\/p><\/section><div class="illustrations">/)
+  assert.match(html, /id="sketch-codex"[\s\S]+class="connector"[\s\S]+id="sketch-main-view"[\s\S]+Motivation[\s\S]+Product vision[\s\S]+Main use cases/)
+  assert.doesNotMatch(html, /Main features|class="tabs"|>Overview</)
+  const pictures = [...html.matchAll(/<div class="canvas">([\s\S]*?)<\/figure>/g)]
+  assert.equal(pictures.length, 2)
+  for (const [, canvas] of pictures) {
+    assert.match(canvas, /oai-annotation-metadata/)
+    assert.doesNotMatch(canvas, /<button|<a |data-go=|onclick/)
+  }
+  assert.match(pictures[0][1], /Codex chat/)
+  assert.doesNotMatch(pictures[1][1], /Codex chat/)
+  assert.match(pictures[1][1], /Feature tree[\s\S]*Feature preview/)
   for (const { goal } of Object.values(model.useCases)) {
     for (const paragraph of goal.split('\n\n')) assert.ok(html.includes(paragraph))
   }
@@ -306,6 +318,26 @@ test('behavior links a decision, action and state edge in the same feature', () 
   assert.doesNotMatch(html, /class="tabs"/)
   assert.equal(move(shop.model, p, 'edge', 'paid').case, 'paid')
   assert.equal(move(shop.model, p, 'ancestor', '0').trail.length, 0)
+})
+test('feature sketches follow the selected reading state and share the same requirements', () => {
+  const { model, presentation } = navigator
+  const reading = move(model, overview, 'branch', 'features/reading')
+  const tree = move(model, overview, 'branch', 'features/tree')
+  assert.equal(sketchFor(tree, presentation).name, 'tree')
+  assert.deepEqual(viewsFor(model, reading), views)
+  for (const state of ['compact', 'detail']) {
+    const position = move(model, reading, 'state', state)
+    const sketch = sketchFor(position, presentation)
+    assert.equal(sketch.name, state)
+    const page = render(navigator, position, sketch)
+    const canvas = page.split('<div class="canvas">')[1].split('</figure>')[0]
+    for (const { title, description } of Object.values(model.features.repositories.requirements)) {
+      assert.equal(canvas.includes(title), state === 'detail')
+      assert.equal(canvas.includes(description), state === 'detail')
+    }
+    const edge = transitions(model.features.reading).find((item) => item.from === state)
+    assert.equal(edge.to, state === 'compact' ? 'detail' : 'compact')
+  }
 })
 test('only relevant views are available, including after a state or action is selected', () => {
   const m = sample.model

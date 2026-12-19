@@ -64,6 +64,6 @@ Validate the structure and the references that authors actually supply. A missin
 
 Entering a feature clears the previous detail selection. The feature overview can have its own sketch. No selected state in the Navigator is distinct from the explicitly modeled state “No message selected”.
 
-The product overview, a feature or an explicitly inspected state chooses its own sketch. Several states can point to the same sketch. If there is no matching binding, the reading area uses the space without a notice, placeholder or inherited sketch. In a mail reader, retaining the previous sketch left a message visible beside the description of an empty pane.
+The root, a feature or an explicitly inspected state selects its sketches by address. Presentation bindings accept a single name or an ordered list of distinct names. Several states can point to the same sketch. If there is no matching binding, the reading area uses the space without a notice, placeholder or inherited sketch. In a mail reader, retaining the previous sketch left a message visible beside the description of an empty pane.
 
 Requirements and Behavior expand in the reading pane. The graphs use a shared selection. One case ID connects a decision to its transition, and its action determines which outcomes to show. The viewer renders only the graphs supported by the current data. The product specification and its passive illustrations are reviewed inside the running Navigator.
