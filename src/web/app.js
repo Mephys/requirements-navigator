@@ -34,7 +34,13 @@ function fromUrl() {
   return { ...p, view: p.view || 'features', trail: p.trail ? p.trail.split('/') : [] }
 }
 const tree = $('outline')
-const browse = $('browse')
+const layout = document.querySelector('.layout')
+function updateWidth() {
+  const full = layout.classList.contains('wide')
+  const label = full ? 'Show tree' : 'Full width'
+  $('width').setAttribute('aria-label', label)
+  $('width').innerHTML = icon(full ? 'restore' : 'expand') + '<span>' + label + '</span>'
+}
 const expandedByProduct = new Map()
 function expanded() {
   if (!expandedByProduct.has(position.project)) expandedByProduct.set(position.project, new Set())
@@ -49,24 +55,28 @@ function redrawTree(reveal = false) {
   tree.innerHTML = outline(product.model, position, paths)
   tree.scrollTop = scroll
 }
-function showTree(open) {
-  browse.setAttribute('aria-expanded', String(open))
-  browse.innerHTML = icon('features') + 'Feature tree' + icon(open ? 'collapse' : 'down')
-}
-showTree(false)
-browse.onclick = () => showTree(browse.getAttribute('aria-expanded') !== 'true')
 function display(p, historyMode, top = true) {
   const reveal = position?.project !== p.project || position.trail.join('/') !== p.trail.join('/')
   position = p
   const { model, presentation } = product
+  const opened = reveal ? [] : [...main.querySelectorAll('details[open]')].map((el) => el.dataset.group)
   const selection = describe(model, p)
   document.title = selection.title + ' · Navigator'
   select.value = p.project
   const markup = render(product, p, sketchFor(p, presentation))
   main.innerHTML = markup
+  updateWidth()
+  for (const section of main.querySelectorAll('details')) {
+    if (opened.includes(section.dataset.group)) section.open = true
+  }
   redrawTree(reveal)
   if (historyMode) history[historyMode + 'State'](null, '', url(p))
-  if (top) window.scrollTo(0, 0)
+  if (top) {
+    window.scrollTo(0, 0)
+    const target = p.requirement ? '.passage[aria-current]' :
+      p.view !== 'features' || p.state || p.action || p.case ? '[data-group="behavior"]' : ''
+    if (target) main.querySelector(target)?.scrollIntoView({ block: 'nearest' })
+  }
 }
 function navigate(p, historyMode = 'push', top = true) {
   p = resolvePosition(product.model, p)
@@ -96,7 +106,7 @@ async function sync(initial = false) {
     if (select.dataset.list !== listKey) {
       select.replaceChildren(...valid.map((x) => new Option(x.title, x.key)))
       select.dataset.list = listKey
-      select.parentElement.hidden = list.length < 2
+      select.disabled = valid.length < 2
       if (product) select.value = product.key
     }
     const route = initial ? fromUrl() : null
@@ -155,11 +165,18 @@ function comment(el) {
 }
 $('comment').innerHTML = icon('note') + 'Comment'
 $('comment').onclick = () => {
-  if ($('description')) comment($('description'))
+  const target = main.querySelector('details[open] .passage[aria-current]')?.closest('article') ||
+    main.querySelector('details[open] .selection') || $('description')
+  if (target) comment(target)
 }
 document.querySelector('.layout').addEventListener('click', (event) => {
   const btn = event.target.closest('button')
   if (!btn) return
+  if (btn.id === 'width') {
+    layout.classList.toggle('wide')
+    updateWidth()
+    return
+  }
   if (btn.dataset.toggle) {
     const path = btn.dataset.toggle
     const open = expanded()
@@ -172,10 +189,15 @@ document.querySelector('.layout').addEventListener('click', (event) => {
   if (btn.dataset.comment) return comment($(btn.dataset.comment))
   const { go, key } = btn.dataset
   if (!go) return
-  showTree(false)
   const next = move(product.model, position, go, key)
-  navigate(next, 'push', go !== 'view')
-  if (go === 'view') main.querySelector('.tab[aria-current]')?.focus({ preventScroll: true })
+  const local = btn.closest('details')?.dataset.group
+  if (go === 'branch') expanded().add(key)
+  navigate(next, 'push', !local)
+  if (local) {
+    const target = local === 'behavior' ? main.querySelector('.selection') : main.querySelector('.passage[aria-current]')
+    target?.scrollIntoView({ block: 'nearest' })
+    main.querySelector(`[data-go="${go}"][data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true })
+  }
 })
 select.onchange = async () => {
   const ticket = ++generation

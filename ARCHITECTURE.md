@@ -56,9 +56,9 @@ Use a small local Node.js service and a browser viewer. The command line and vie
 
 ## Navigation decisions
 
-The feature tree remains available independently of the reading area. Each reader can expand or collapse a branch without publishing a new selection. Expansion is local to the browser tab and keyed by product and full branch path. Selecting a name updates the shared position. The outline only contains features. Requirements and subfeature descriptions appear in the reading area.
+The feature tree remains available independently of the reading area. Each reader can expand or collapse a branch without publishing a new selection. Expansion is local to the browser tab and keyed by product and full branch path. Selecting a name updates the shared position. The outline only contains features. The right pane shows the selected feature. Its path links to each ancestor. Full width temporarily hides the tree without changing the shared position.
 
-Reference chapters and individual passages use a text layout. The product overview can have its own explicit sketch. Feature pages add only the views supported by the current data. A direct link that names an unavailable view opens the reading view. If a feature moves, the reader can still follow an old link by its stable feature ID.
+Reference chapters and individual passages use a text layout. The product is the root feature. Its introduction, illustrations, use cases and principles are read together. Feature pages add only the views supported by the current data. A direct link that names an unavailable view opens the reading view. If a feature moves, the reader can still follow an old link by its stable feature ID.
 
 Validate the structure and the references that authors actually supply. A missing optional section is valid. A reference to a nonexistent item needs correction. Whether a feature has enough detail to implement is a requirements review decision.
 
@@ -66,4 +66,4 @@ Entering a feature clears the previous detail selection. The feature overview ca
 
 The product overview, a feature or an explicitly inspected state chooses its own sketch. Several states can point to the same sketch. If there is no matching binding, the reading area uses the space without a notice, placeholder or inherited sketch. In a mail reader, retaining the previous sketch left a message visible beside the description of an empty pane.
 
-The [layout review](presentation/navigator/review/index.html) illustrates the target behavior. The current renderer still skips the overview binding, shows a notice for an unmatched state in an illustrated feature and displays one graph at a time. Shared graph highlighting, zoom and the placement of navigation controls remain part of the design review.
+Requirements and Behavior expand in the reading pane. The graphs use a shared selection. One case ID connects a decision to its transition, and its action determines which outcomes to show. The viewer renders only the graphs supported by the current data. The product specification and its passive illustrations are reviewed inside the running Navigator.

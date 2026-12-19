@@ -242,29 +242,71 @@ features:
   reading:
     parents: [features]
     title: Read product descriptions
-    description: Read what a feature offers, where it appears and how it should behave. A sketch beside the description can show the layout of a product, a feature or a selected state.
+    description: Read the selected feature on the right. Expand Requirements to read the details or Behavior to follow the actions, decisions and states of this feature.
     requirements:
       layout:
         title: Read a feature from top to bottom
-        description: The path above the description links back to each parent. The feature description and any matching sketch introduce the capability. Immediate subfeatures appear with short descriptions, followed by the requirements that apply here.
+        description: The path above the description links back to each parent. The feature description and any matching sketches introduce the capability. The tree shows the features it contains. The requirements and behavior are available below the description when defined.
       detail:
         title: Examine behavior in the same feature
-        description: The reader can move from Description to the available Actions, Decisions and States above the content. The path stays in place. The selected case explains the trigger, condition and outcome. Returning to Description keeps the same feature.
+        description: Expand Behavior to see the available action tree, decision tree and state graph together. A selection in one highlights the corresponding entries in the others. Collapsing Behavior leaves the feature in place.
+      width:
+        title: Use the full reading area
+        description: Full width hides the tree. The path remains available. Show tree restores the tree and its expanded branches without changing the feature or detail being read.
+      compact:
+        title: Collapsed requirements
+        description: The collapsed section shows how many requirements belong to the selected feature.
       text:
-        title: Read without opening each requirement
-        description: Show the text of each requirement with its title. Selecting a requirement gives the reader and the agent a shared reference to that passage.
+        title: Read the full requirements
+        description: Expand Requirements to show each title followed by the full requirement in the specified order. Selecting a requirement gives the reader and the agent a shared reference to that passage.
       selection:
         title: Read about a selected situation
         description: The description identifies the selected state. The Sketches feature explains which illustration accompanies it.
     related: [sketches, views]
+    states:
+      compact:
+        title: Requirements collapsed
+        description: The reader sees the requirement count.
+      detail:
+        title: Requirements expanded
+        description: Each requirement appears in full below its title.
     actions:
       read:
         title: Open a description
+      show-detail:
+        title: Show full requirements
+        states: [compact]
+      show-compact:
+        title: Collapse requirements
+        states: [detail]
+      widen:
+        title: Use full width
+      restore:
+        title: Show tree
+      behavior:
+        title: Expand Behavior
     cases:
+      wide:
+        action: widen
+        then: Keep the current feature, path and detail selection visible while the tree is hidden.
+      restored:
+        action: restore
+        then: Restore the tree beside the same feature with its branches as the reader left them.
+      linked:
+        action: behavior
+        then: Show the available linked graphs within this feature. Leave the feature and path unchanged.
       chapter:
         action: read
         when: The reader opens a feature with no further detail.
         then: Show its description and navigation path without empty panels.
+      expand:
+        action: show-detail
+        then: Keep the same feature, path and sketch. Show the full text below each requirement title.
+        state: { subject: Feature description, from: compact, to: detail }
+      condense:
+        action: show-compact
+        then: Keep the same feature, path and sketch. Show the count and hide the requirement text.
+        state: { subject: Feature description, from: detail, to: compact }
 
   sketches:
     parents: [features]
@@ -518,7 +560,7 @@ features:
         description: Readers can explore features, states, actions, decisions and their descriptions even when a feature has no wireframe or no user interface.
       screen:
         title: Different screen sizes
-        description: The active graph appears below the sketch on narrow screens. Both can appear side by side on wider screens. The selection, linked paths and zoom scope remain the same whether readers see one graph at a time or several together.
+        description: Within Behavior the linked graphs appear side by side where space permits and stack on narrower screens. The selection, linked paths and zoom scope remain the same.
 
   agents:
     title: Work with AI

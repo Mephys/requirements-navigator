@@ -1,6 +1,5 @@
 import {
   entries,
-  children,
   available,
   viewsFor,
   sections,
@@ -26,7 +25,8 @@ const glyphs = {
   down: 'M6 9l6 6 6-6',
   loop: 'M8 5H5v-3M5 5a9 9 0 1 1-1 12M5 5v5h5',
   requirement: 'M5 2h10l4 4v16H5zM9 11h6M9 15h5',
-  home: 'M3 11l9-8 9 8v10h-6v-7H9v7H3z',
+  expand: 'M4 20L19 5M8 5h11v11',
+  restore: 'M20 4L5 19M16 19H5V8',
   reference: 'M3 4h6q3 0 3 3 0-3 3-3h6v15h-6q-3 0-3 2 0-2-3-2H3zM12 7v14',
 }
 const icon = (k) =>
@@ -78,20 +78,6 @@ const paragraphs = (text) =>
     .filter(Boolean)
     .map((s) => `<p>${esc(s)}</p>`)
     .join('')
-const sectionLinks = (m, p) =>
-  entries(sections)
-    .filter(([id]) => entries(m[id]).length)
-    .map(([id, title]) =>
-      button(
-        'section',
-        id,
-        icon(id === 'principles' ? 'reference' : 'people') + esc(title),
-        'chapter',
-        sectionFor(p) === id,
-      ),
-    )
-    .join('')
-
 // Disclosure is local to this reader. The shared reading position only changes on selection.
 function outline(m, p, expanded) {
   const active = p.trail.join('/')
@@ -115,12 +101,8 @@ function outline(m, p, expanded) {
     return rows.length ? `<ul>${rows.join('')}</ul>` : ''
   }
   const roots = branch('', '')
-  const refs = sectionLinks(m, p)
-  return (
-    button('ancestor', '0', icon('home') + 'Overview', 'chapter', !active && !sectionFor(p)) +
-    (roots ? muted('Feature tree') + roots : '') +
-    (refs ? `<div class="references">${refs}</div>` : '')
-  )
+  return '<h2>' + icon('features') + ' Feature tree</h2>' +
+    button('ancestor', '0', esc(m.title), 'chapter', !active) + roots
 }
 function readingList(m, title, items, kind, p, file) {
   if (!items.length) return ''
@@ -131,37 +113,40 @@ function readingList(m, title, items, kind, p, file) {
         const name = item.title || item.role
         const target = move(m, p, kind, key)
         const info = annotation(target, name, file, { kind })
-        return `<article${info}><h3>${button(kind, key, esc(name), 'passage')}</h3>${paragraphs(item.description || item.goal)}</article>`
+        return `<article${info}><h3>${button(kind, key, esc(name), 'passage', kind === 'requirement' && key === p.requirement)}</h3>${paragraphs(item.description || item.goal)}</article>`
       })
       .join('') +
     '</section>'
   )
 }
-function overview(m, p, file) {
-  const refs = sectionLinks(m, p)
-  return (
-    (m.purpose && m.description ? `<aside>${muted('Purpose')}${paragraphs(m.purpose)}</aside>` : '') +
-    (refs ? `<nav class="quick" aria-label="Reference">${refs}</nav>` : '') +
-    readingList(m, 'Main features', children(m), 'feature', p, file)
-  )
+function references(m, p, file) {
+  const cases = entries(m.useCases).map(([key, item]) => {
+    const [heading, ...body] = item.goal.split(/\n\s*\n/)
+    const title = body.length ? heading : item.role
+    const target = move(m, p, 'useCase', key)
+    return `<article${annotation(target, title, file, { kind: 'useCase' })}>
+      <h3>${button('useCase', key, esc(title), 'passage')}</h3>${paragraphs(body.length ? body.join('\n\n') : heading)}</article>`
+  })
+  return (cases.length ? '<section class="reading-list"><h2>Main use cases</h2>' + cases.join('') + '</section>' : '') +
+    (entries(m.principles).length ? '<details data-group="principles"><summary>Principles</summary>' +
+      readingList(m, '', entries(m.principles), 'principle', p, file) + '</details>' : '')
 }
-function featureText(m, p, f, file) {
+
+function requirements(m, p, f, file) {
+  const items = entries(f.requirements)
+  if (!items.length) return ''
+  return `<details data-group="requirements"${p.requirement ? ' open' : ''}>
+    <summary>Requirements <small>${items.length}</small></summary>` +
+    readingList(m, '', items, 'requirement', p, file) + '</details>'
+}
+
+function resources(m, f) {
   const related = (f.related || []).map((k) => button('related', k, esc(m.features[k].title), 'passage'))
   const designs = entries(f.designs).map(
-    ([, d]) =>
-      `<a class="passage" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a>`,
+    ([, d]) => `<a class="passage" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a>`,
   )
-  const parts = children(m, p.trail.at(-1))
-  return (
-    readingList(m, 'Subfeatures', parts, 'feature', p, file) +
-    readingList(m, 'Requirements', entries(f.requirements), 'requirement', p, file) +
-    (related.length
-      ? `<section class="resources"><h2>Related features</h2>${related.join('')}</section>`
-      : '') +
-    (designs.length
-      ? `<section class="resources"><h2>Design references</h2>${designs.join('')}</section>`
-      : '')
-  )
+  return (related.length ? '<section class="resources"><h2>Related features</h2>' + related.join('') + '</section>' : '') +
+    (designs.length ? '<section class="resources"><h2>Design references</h2>' + designs.join('') + '</section>' : '')
 }
 
 function actions(f, p) {
@@ -180,7 +165,8 @@ function stateButton(f, p, k, style = 'state') {
 function states(f, p) {
   const nodes = entries(f.states)
   if (!nodes.length) return empty('No product states have been described here.')
-  const edges = transitions(f).filter((e) => !p.state || e.from === p.state)
+  const edges = transitions(f).filter((e) =>
+    (!p.state || e.from === p.state) && (!p.action || f.cases[e.key].action === p.action))
   // A destination can also have outgoing transitions. Link to it instead of drawing a second node.
   const sources = new Set(edges.map((e) => e.from))
   const drawn = new Set(sources)
@@ -202,7 +188,8 @@ function states(f, p) {
         ),
       )}</section>`
     })
-  const other = nodes.filter(([k]) => !drawn.has(k)).map(([key]) => stateButton(f, p, key))
+  const other = (p.action ? [] : nodes).filter(([k]) => !drawn.has(k)).map(([key]) => stateButton(f, p, key))
+  if (!groups.length && !other.length) return empty('No transition is recorded for this action.')
   return groups.join('') + (other.length ? `<div class="other">${other.join('')}</div>` : '')
 }
 function paths(f, p) {
@@ -229,81 +216,65 @@ function paths(f, p) {
   )
 }
 
-function panel(m, p, f, file) {
-  const allowed = viewsFor(m, p)
-  const titles = { features: 'Details', states: 'States', actions: 'Actions', decisions: 'Decisions' }
-  const labels = { states: 'State graph', actions: 'Action tree', decisions: 'Decision tree' }
-  const content = featureText(m, p, f, file)
-  if (allowed.length === 1) return content
-  const tabs = allowed.map((v) =>
-    button('view', v, icon(v === 'features' ? 'requirement' : v) + titles[v], 'tab', v === p.view),
-  )
-  const nav = `<nav aria-label="Views" class="tabs">${tabs.join('')}</nav>`
-  if (p.view === 'features') return `<section class="detail-view">${nav}${content}</section>`
-  const body = p.view === 'states' ? states(f, p) : p.view === 'actions' ? actions(f, p) : paths(f, p)
-  const clear =
-    p.view === 'decisions' && p.action
-      ? button('all', '', icon('up') + 'All actions', 'small')
-      : p.view === 'states' && p.state
-        ? button('unselect', '', icon('up') + 'All states', 'small')
-        : ''
-  return `<section class="browser">${nav}<div class="graph" aria-label="${labels[p.view]}"><div class="graphbar">${muted(labels[p.view])}${clear}</div>${body}</div></section>`
+function behavior(m, p, f, file) {
+  const selection = { ...p }
+  delete selection.requirement
+  const views = viewsFor(m, selection)
+  if (views.length === 1) return ''
+  const clear = (p.state ? button('unselect', '', icon('up') + 'All states', 'small') : '') +
+    (p.action ? button('all', '', icon('up') + 'All actions', 'small') : '')
+  const group = (key, title, draw) => views.includes(key)
+    ? `<section class="graph" aria-label="${title}"><h3>${icon(key)}${title}</h3>${draw(f, p)}</section>` : ''
+  const selected = !p.requirement && (p.action || p.case || p.state)
+  const detail = selected ? description(m, p, file, 'h2') : ''
+  return `<details data-group="behavior"${p.view !== 'features' || selected ? ' open' : ''}>
+    <summary>Behavior</summary>${clear ? '<div class="scope">' + clear + '</div>' : ''}
+    ${detail}<div class="graphs">${group('actions', 'Action tree', actions)}
+    ${group('decisions', 'Decision tree', paths)}${group('states', 'State graph', states)}</div></details>`
 }
 
-function route(m, p, f) {
-  const parts = [button('ancestor', '0', icon('home') + 'Overview', 'crumb')]
+function route(m, p) {
+  const parts = [button('ancestor', '0', esc(m.title), 'crumb')]
   p.trail.forEach((k, i) =>
     parts.push(button('ancestor', String(i + 1), esc(m.features[k].title), 'crumb')),
   )
   if (sectionFor(p)) parts.push(button('section', sectionFor(p), esc(sections[sectionFor(p)]), 'crumb'))
-  if (p.state) parts.push(button('state', p.state, esc(f.states[p.state].title), 'crumb'))
-  return `<nav class="crumbs" aria-label="Reading position">${parts.join('<span class="slash">/</span>')}</nav>`
+  return `<div class="path"><nav class="crumbs" aria-label="Reading position">${parts.join(icon('arrow'))}</nav>
+    <button id="width" aria-controls="outline" aria-label="Full width">${icon('expand')}<span>Full width</span></button></div>`
 }
-function description(m, p, f, file) {
+
+function description(m, p, file, heading) {
   const d = describe(m, p)
   const c = d.outcome
+  const f = m.features?.[p.trail.at(-1)]
   const via = f?.actions?.[p.action]?.via
   const path = c?.state
     ? `<div class="transition">${esc(c.state.subject)} · ${esc(f.states[c.state.from].title)} → ${esc(f.states[c.state.to].title)}</div>`
     : ''
-  const outcomeLinks =
-    p.action && !c && p.view !== 'decisions'
-      ? decisions(f, p.state, p.action)
-          .flatMap((g) => g.paths)
-          .map(([k, item]) =>
-            button(
-              'case',
-              k,
-              `${icon('arrow')}<span>${item.when ? `<b>${esc(item.when)}</b> ` : ''}${esc(item.then)}</span>`,
-              'outcome',
-            ),
-          )
-          .join('')
-      : ''
-  return `<section id="description"${annotation(p, d.title, file, { kind: d.kind })}>
-    <h1>${esc(d.title)}</h1>${c?.when ? `<p class="condition">${esc(c.when)}</p>` : ''}
+  return `<section ${heading === 'h1' ? 'id="description"' : 'class="selection"'}${annotation(p, d.title, file, { kind: d.kind })}>
+    <${heading}>${esc(d.title)}</${heading}>${c?.when ? `<p class="condition">${esc(c.when)}</p>` : ''}
     ${paragraphs(d.description)}${path}
-    ${via?.length ? `<p>${esc(via.join(' · '))}</p>` : ''}${outcomeLinks}</section>`
+    ${via?.length ? `<p>${esc(via.join(' · '))}</p>` : ''}</section>`
 }
 
 function render(product, p, mode) {
-  const { model: m, presentation, file = 'requirements/' + p.project + '.yaml' } = product
+  const { model: m, file = 'requirements/' + p.project + '.yaml' } = product
   const f = m.features?.[p.trail.at(-1)]
-  const intro = route(m, p, f) + description(m, p, f, file)
-  if (p.section)
-    return (
-      intro +
-      readingList(m, '', entries(m[p.section]), p.section === 'principles' ? 'principle' : 'useCase', p, file)
-    )
-  if (p.principle || p.useCase || p.requirement) return intro
-  if (!f) return intro + overview(m, p, file)
-  const visual = mode.name ? sketch(p, mode.name, presentation.sketches[mode.name], file) : ''
-  const hint = mode.hint ? `<p class="hint">${icon('sketch')}${esc(mode.hint)}</p>` : ''
-  const details = panel(m, p, f, file)
-  if (!visual && !details) return intro + hint
-  return (
-    intro +
-    hint +
-    `<div class="workspace ${visual && details ? 'paired' : ''}">${visual}${details}</div>`
-  )
+  const path = route(m, p)
+  if (p.section || p.principle || p.useCase) {
+    return path + description(m, p, file, 'h1') +
+      (p.section ? readingList(m, '', entries(m[p.section]), p.section === 'principles' ? 'principle' : 'useCase', p, file) : '')
+  }
+
+  const item = f || m
+  const [first, ...rest] = (item.description || item.purpose).split(/\n\s*\n/)
+  const text = rest.map((part) => part === 'Motivation' || part === 'Product vision'
+    ? '<h2>' + esc(part) + '</h2>' : paragraphs(part)).join('')
+  const feature = { project: p.project, trail: p.trail, view: 'features' }
+  const intro = `<section id="description"${annotation(feature, item.title, file, { kind: 'Feature' })}>
+    <h1>${esc(item.title)}</h1>${paragraphs(first)}</section>`
+  const visual = mode.name ? sketch(p, mode.name, product.presentation.sketches[mode.name], file) : ''
+  if (!f) return path + intro + '<div class="prose">' + text + '</div>' + references(m, p, file)
+  return path + intro + paragraphs(rest.join('\n\n')) + visual + requirements(m, p, f, file) +
+    behavior(m, p, f, file) + resources(m, f)
 }
